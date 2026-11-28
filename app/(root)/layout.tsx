@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <>
       <Navbar />
-      <Loading />
+
       <FloatingWhatsIcon />
       <Providers>{children}</Providers>
       <Footer />
