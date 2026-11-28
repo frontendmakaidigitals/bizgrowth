@@ -1,8 +1,6 @@
-"use client";
-import React, { useEffect, useState, useRef, Suspense } from "react";
-import { motion } from "motion/react";
+import React from "react";
+import type { Metadata } from "next";
 import Button from "@/app/(root)/App_Chunks/Components/Button";
-import { useSearchParams } from "next/navigation";
 import { MdLabelImportant } from "react-icons/md";
 import Banner from "@/app/(root)/App_Chunks/Components/Banner";
 import Link from "next/link";
@@ -14,141 +12,100 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import data from "@/app/(root)/App_Chunks/Components/Accounting";
-import { useParams } from "next/navigation";
-import { usePathname } from "next/navigation";
 import BreadCrumb from "@/app/(root)/App_Chunks/Components/BreadCrumb";
-const Page = () => {
-  const params = useParams();
-  const path = usePathname();
-  const searchParams = useSearchParams();
-  const target = searchParams.get("target");
-  const rawService = params?.services;
-  const [processData, setProcessData] = useState<(typeof data)[0] | null>(null);
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
+import { RevealUpRotate, RevealUp } from "@/app/(root)/App_Chunks/Components/Reveal";
+import StepsTracker from "./StepsTracker";
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
+type ServicesParams = Promise<{ services?: string | string[] }>;
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
 
-  useEffect(() => {
-    const matchingItem = data.find(
-      (item) => item.name.toLowerCase() === serviceName?.toLowerCase(),
-    );
+export async function generateStaticParams() {
+  return data.map((item) => ({ services: item.name.toLowerCase() }));
+}
 
-    setProcessData(matchingItem || null); // Set the found item or null if no match
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
 
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
+  let metaInfo = {
+    title: "Business Setup in UAE - Mainland",
+    description:
+      "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+  };
 
-    switch (serviceName) {
-      case "VAT-Consultancy".toLowerCase():
-        metaInfo = {
-          title: "VAT Consultancy Service in Dubai, UAE",
-          description:
-            "We specialize in providing expert VAT consulting services for businesses of all sizes. If your business is ready to optimize your VAT processes or need professional advice, contact us today for a free consultation.",
-        };
-        break;
-      case "Corporate-Tax".toLowerCase():
-        metaInfo = {
-          title: "Tax Consultants in Dubai, UAE",
-          description:
-            "Whether you’re a startup or an established corporation, Biz Growth is your trusted partner for navigating the complexities of corporate tax. Contact us today to schedule a consultation and learn more about how our corporate tax services can benefit your business.",
-        };
-        break;
-      case "Accounting-and-Bookkeeping".toLowerCase():
-        metaInfo = {
-          title: "Expert Bookkeeping and Accounting Service in Dubai",
-          description:
-            "Whether you’re a startup or an established corporation, Biz Growth is your trusted partner for navigating the complexities of bookkeeping and accounting. Contact us today to schedule a consultation and learn more about how our services can benefit your business.",
-        };
-        break;
-      case "Auditing".toLowerCase():
-        metaInfo = {
-          title: "Professional Auditing Service in Dubai, UAE",
-          description:
-            "We specialize in providing professional auditing services designed to simplify your business operations. We offer solutions to help you stay organized, save time, and make informed financial decisions.",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Financial Services in UAE | Biz Growth",
-          description:
-            "Explore a range of expert financial services in Dubai, from VAT consultancy to corporate tax, accounting, and auditing services. Let Biz Growth guide your business toward financial success with our expert consulting and tailored solutions.",
-        };
-        break;
-    }
+  switch (serviceName) {
+    case "VAT-Consultancy".toLowerCase():
+      metaInfo = {
+        title: "VAT Consultancy Service in Dubai, UAE",
+        description:
+          "We specialize in providing expert VAT consulting services for businesses of all sizes. If your business is ready to optimize your VAT processes or need professional advice, contact us today for a free consultation.",
+      };
+      break;
+    case "Corporate-Tax".toLowerCase():
+      metaInfo = {
+        title: "Tax Consultants in Dubai, UAE",
+        description:
+          "Whether you’re a startup or an established corporation, Biz Growth is your trusted partner for navigating the complexities of corporate tax. Contact us today to schedule a consultation and learn more about how our corporate tax services can benefit your business.",
+      };
+      break;
+    case "Accounting-and-Bookkeeping".toLowerCase():
+      metaInfo = {
+        title: "Expert Bookkeeping and Accounting Service in Dubai",
+        description:
+          "Whether you’re a startup or an established corporation, Biz Growth is your trusted partner for navigating the complexities of bookkeeping and accounting. Contact us today to schedule a consultation and learn more about how our services can benefit your business.",
+      };
+      break;
+    case "Auditing".toLowerCase():
+      metaInfo = {
+        title: "Professional Auditing Service in Dubai, UAE",
+        description:
+          "We specialize in providing professional auditing services designed to simplify your business operations. We offer solutions to help you stay organized, save time, and make informed financial decisions.",
+      };
+      break;
+    default:
+      metaInfo = {
+        title: "Financial Services in UAE | Biz Growth",
+        description:
+          "Explore a range of expert financial services in Dubai, from VAT consultancy to corporate tax, accounting, and auditing services. Let Biz Growth guide your business toward financial success with our expert consulting and tailored solutions.",
+      };
+      break;
+  }
 
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
 
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]',
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const rawServiceSlug = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/business-solutions/accounting/${rawServiceSlug}`;
 
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
-
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]',
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [target, searchParams]);
+  const processData =
+    data.find((item) => item.name.toLowerCase() === serviceName?.toLowerCase()) ||
+    null;
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={rawServiceSlug} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>{processData?.heroTitle}</div>
@@ -210,22 +167,12 @@ const Page = () => {
           </p>
         </div>
 
-        <motion.div
-          transition={{ staggerChildren: 0.2 }}
-          className="my-10 grid grid-cols-1 lg:grid-cols-3 gap-5"
-        >
+        <div className="my-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
           {processData?.secondPoints &&
             processData?.secondPoints.map((elem, index) => (
-              <motion.div
+              <RevealUpRotate
                 key={index}
-                initial={{ y: 200, rotate: "10deg" }}
-                whileInView={{ y: 0, rotate: 0 }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.08, 0.82, 0.17, 1],
-                  delay: index * 0.02,
-                }}
-                viewport={{ once: true }}
+                index={index}
                 className="w-full rounded-lg flex flex-col justify-between items-start bg-[#C2DAC2] p-5"
               >
                 <div className="">
@@ -237,9 +184,9 @@ const Page = () => {
                   </p>
                   <p className="font-Satoshi text-lg mt-1">{elem.desc}</p>
                 </div>
-              </motion.div>
+              </RevealUpRotate>
             ))}
-        </motion.div>
+        </div>
       </div>
 
       {processData?.corpTitle ? (
@@ -315,19 +262,10 @@ const Page = () => {
           {processData?.thirdSubDesc}
         </p>
 
-        <motion.div
-          transition={{ staggerChildren: 0.2 }}
-          className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5"
-        >
+        <div className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5">
           {processData?.thirdPoints.map((elem, index) => (
-            <motion.div
+            <RevealUp
               key={index}
-              initial={{ y: 200 }}
-              whileInView={{ y: 0 }}
-              transition={{
-                duration: 0.8,
-              }}
-              viewport={{ once: true }}
               className="w-full relative border border-gray-300 gap-2 flex overflow-hidden justify-center p-5 items-start bg-linear-to-br from-[#DAFFEE] to-[#E2FCFF] rounded-xl"
             >
               <div className="w-full h-full absolute top-0 left-0">
@@ -342,43 +280,13 @@ const Page = () => {
                 </div>
               </div>
               <div className="relative z-20">{elem}</div>
-            </motion.div>
+            </RevealUp>
           ))}
-        </motion.div>
+        </div>
       </div>
       <div className="w-full container my-24">
         <div>{processData?.fourthTitle}</div>
-        <div className="mt-10 grid grid-cols-1 gap-5">
-          {processData?.fourthPoints.map((item: any, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                if (el) {
-                  stepsRefs.current[index] = el;
-                }
-              }}
-              className={`w-full p-5 border rounded-2xl ${
-                index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-              }`}
-            >
-              <p className="text-xl font-SplineSans">Step {index + 1}</p>
-              <p className="font-SplineSans font-medium text-xl">
-                {item.title}
-              </p>
-              <p className="font-Satoshi text-lg">{item.desc}</p>
-              {item.points && item.isPoints ? (
-                <ul className="font-Satoshi mt-3 py-3 border-t w-full border-lime-700">
-                  {item.points.map((elem: string, index: number) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <div className="bg-lime-800 rounded-full size-2" />
-                      {elem}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ))}
-        </div>
+        <StepsTracker items={processData?.fourthPoints ?? []} />
       </div>
       {processData?.sixthTitle ? (
         <div className="w-full container my-24">

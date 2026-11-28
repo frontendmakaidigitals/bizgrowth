@@ -1,10 +1,9 @@
-"use client";
 import React from "react";
-import { motion } from "motion/react";
 import Button from "../App_Chunks/Components/Button";
 import Heading from "../App_Chunks/Components/Heading";
 import Head from "next/head";
 import Link from "next/link";
+import { HoverScaleCard } from "../App_Chunks/Components/Reveal";
 const AboutPage = () => {
   const selfPraise = [
     {
@@ -212,9 +211,7 @@ const AboutPage = () => {
         </Heading>
         <div className="container mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
           {histories.map((item) => (
-            <motion.div
-              whileHover={{ scale: 1.03, background: "#c1daa5" }}
-              transition={{ type: "spring", duration: 0.6, bounce: 0.5 }}
+            <HoverScaleCard
               key={item.id}
               className=" p-6 rounded-xl border border-[#488020] relative overflow-hidden "
             >
@@ -224,7 +221,7 @@ const AboutPage = () => {
                 </h1>
                 <div className="mt-3 font-Satoshi ">{item.desc}</div>
               </div>
-            </motion.div>
+            </HoverScaleCard>
           ))}
         </div>
       </div>

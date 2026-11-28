@@ -1,161 +1,122 @@
-"use client";
-import React, { useEffect, useState, useRef, Suspense } from "react";
+import React from "react";
+import type { Metadata } from "next";
 import Button from "../../App_Chunks/Components/Button";
-import { usePathname, useSearchParams } from "next/navigation";
 import { MdLabelImportant } from "react-icons/md";
 import Banner from "../../App_Chunks/Components/Banner";
 import data from "../../App_Chunks/Components/banking";
-import { motion } from "motion/react";
 import Heading from "../../App_Chunks/Components/Heading";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import BreadCrumb from "../../App_Chunks/Components/BreadCrumb";
-const Page = () => {
-  const params = useParams();
-  const path = usePathname();
-  const searchParams = useSearchParams();
-  const rawService = params?.services;
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  const [processData, setProcessData] = useState<(typeof data)[0] | null>(null);
+import MotionCard from "./MotionCard";
+import StepsTracker from "./StepsTracker";
 
-  useEffect(() => {
-    const matchingItem = data.find(
-      (item) => item.name.toLowerCase() === serviceName?.toLowerCase(),
-    );
-    setProcessData(matchingItem || null); // Set the found item or null if no match
+type ServicesParams = Promise<{ services?: string | string[] }>;
 
-    // Dynamic title and meta description based on query
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
 
-    switch (serviceName) {
-      case "Corporate-Bank-Account".toLowerCase():
-        metaInfo = {
-          title: "Corporate Bank Account Assistance in DUBAI, UAE",
-          description:
-            "Banking experts at Biz Growth will guide you through the process with ease and efficiency for corporate bank account opening assistance. Contact us today to schedule a consultation, and take the first step toward securing your company’s financial future.",
-        };
-        break;
-      case "Private-Bank-Account".toLowerCase():
-        metaInfo = {
-          title: "Private Bank Account Assistance in DUBAI, UAE",
-          description:
-            "With our deep expertise and personalized service, our private bank account opening service will ensure that the entire process is smooth and efficient. Contact us today for a consultation, and let us help you unlock the benefits of private banking in Dubai.",
-        };
-        break;
-      case "Commercial-Financial-Services".toLowerCase():
-        metaInfo = {
-          title: "Commercial Financial Service in DUBAI, UAE",
-          description:
-            "Whether you`re looking for advice, funding options, or advanced financial tools, we are committed to helping your business thrive. Our experts are here to guide you through the process and help you find the right solution for your business.",
-        };
-        break;
-      case "Trade-Financial-Services".toLowerCase():
-        metaInfo = {
-          title: "Trade Financial Service Consultants in Dubai, UAE",
-          description:
-            "Explore our professional trade financial services, offering personalized solutions for international trade, financing, and risk management. Ensure smooth and secure transactions for your business globally.",
-        };
-        break;
-      case "Crypto-and-VARA-Registration".toLowerCase():
-        metaInfo = {
-          title: "Crypto Currency License in UAE | VARA Registration",
-          description:
-            "Unlock the potential of crypto with VARA-compliant solutions. We offer secure, regulated services for cryptocurrency businesses in the UAE, ensuring compliance and growth in the digital economy.",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Business Financial Services in UAE",
-          description:
-            "Explore a range of financial services in the UAE, from banking assistance to trade and crypto solutions. Let us guide your business to financial success with our expert services.",
-        };
-        break;
-    }
+export async function generateStaticParams() {
+  return [
+    { services: "corporate-bank-account" },
+    { services: "private-bank-account" },
+    { services: "commercial-financial-services" },
+    { services: "trade-financial-services" },
+    { services: "crypto-and-vara-registration" },
+  ];
+}
 
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services).toLowerCase();
 
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]',
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
-
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
-
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]',
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [searchParams, data]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  let metaInfo = {
+    title: "Business Financial Services in UAE",
+    description:
+      "Explore a range of financial services in the UAE, from banking assistance to trade and crypto solutions. Let us guide your business to financial success with our expert services.",
+  };
 
   switch (serviceName) {
-    case "Trade-Financial-Services".toLowerCase():
-      return <TradeFinancial />;
-    case "Crypto-and-VARA-Registration".toLowerCase():
-      return <CryptoVara />;
-    case "Commercial-Financial-Services".toLowerCase():
-      return <CommercialFinancing />;
+    case "corporate-bank-account":
+      metaInfo = {
+        title: "Corporate Bank Account Assistance in DUBAI, UAE",
+        description:
+          "Banking experts at Biz Growth will guide you through the process with ease and efficiency for corporate bank account opening assistance. Contact us today to schedule a consultation, and take the first step toward securing your company’s financial future.",
+      };
+      break;
+    case "private-bank-account":
+      metaInfo = {
+        title: "Private Bank Account Assistance in DUBAI, UAE",
+        description:
+          "With our deep expertise and personalized service, our private bank account opening service will ensure that the entire process is smooth and efficient. Contact us today for a consultation, and let us help you unlock the benefits of private banking in Dubai.",
+      };
+      break;
+    case "commercial-financial-services":
+      metaInfo = {
+        title: "Commercial Financial Service in DUBAI, UAE",
+        description:
+          "Whether you`re looking for advice, funding options, or advanced financial tools, we are committed to helping your business thrive. Our experts are here to guide you through the process and help you find the right solution for your business.",
+      };
+      break;
+    case "trade-financial-services":
+      metaInfo = {
+        title: "Trade Financial Service Consultants in Dubai, UAE",
+        description:
+          "Explore our professional trade financial services, offering personalized solutions for international trade, financing, and risk management. Ensure smooth and secure transactions for your business globally.",
+      };
+      break;
+    case "crypto-and-vara-registration":
+      metaInfo = {
+        title: "Crypto Currency License in UAE | VARA Registration",
+        description:
+          "Unlock the potential of crypto with VARA-compliant solutions. We offer secure, regulated services for cryptocurrency businesses in the UAE, ensuring compliance and growth in the digital economy.",
+      };
+      break;
     default:
+      break;
+  }
+
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
+
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const breadcrumbParam = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/banking-assistance/${breadcrumbParam}`;
+
+  switch (serviceName.toLowerCase()) {
+    case "trade-financial-services":
+      return <TradeFinancial path={path} params={breadcrumbParam} />;
+    case "crypto-and-vara-registration":
+      return <CryptoVara path={path} params={breadcrumbParam} />;
+    case "commercial-financial-services":
+      return <CommercialFinancing path={path} params={breadcrumbParam} />;
+    default: {
+      const processData =
+        data.find(
+          (item) => item.name.toLowerCase() === serviceName?.toLowerCase(),
+        ) || null;
+
       return (
         <div className="w-full">
-          <BreadCrumb
-            path={path}
-            params={
-              Array.isArray(params?.services)
-                ? params.services[0]
-                : (params?.services ?? "")
-            }
-          />
+          <BreadCrumb path={path} params={breadcrumbParam} />
           <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
             <div className="w-full">
               <div>{processData?.heroTitle}</div>
@@ -182,28 +143,13 @@ const Page = () => {
 
             <div className="my-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
               {processData?.secondPoints.map((elem, index) => (
-                <motion.div
+                <MotionCard
                   key={index}
-                  initial={{ y: 200, rotate: "10deg" }}
-                  whileInView={{ y: 0, rotate: 0 }}
-                  transition={{
-                    duration: 0.8,
-                    ease: [0.08, 0.82, 0.17, 1],
-                    delay: index * 0.02,
-                  }}
-                  viewport={{ once: true }}
-                  className="w-full rounded-lg flex flex-col justify-between items-start bg-[#C2DAC2] p-5"
-                >
-                  <div className="">
-                    <div className="size-12 text-3xl flex justify-center items-center bg-[#A4C9A4] rounded-full">
-                      {elem?.icon}
-                    </div>
-                    <p className="font-SplineSans mt-6 text-xl font-semibold">
-                      {elem.title}
-                    </p>
-                    <p className="font-Satoshi text-lg mt-1">{elem.desc}</p>
-                  </div>
-                </motion.div>
+                  icon={elem.icon}
+                  title={elem.title}
+                  desc={elem.desc}
+                  index={index}
+                />
               ))}
             </div>
           </div>
@@ -240,27 +186,7 @@ const Page = () => {
           </div>
           <div className="w-full container my-24">
             <div>{processData?.fourthTitle}</div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {processData?.fourthPoints.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <StepsTracker items={processData?.fourthPoints ?? []} />
           </div>
           <div className="w-full container my-24">
             <div>{processData?.sixthTitle}</div>
@@ -337,12 +263,11 @@ const Page = () => {
           />
         </div>
       );
+    }
   }
 };
 
-const CryptoVara = () => {
-  const params = useParams();
-  const path = usePathname();
+const CryptoVara = ({ path, params }: { path: string; params: string }) => {
   const regulatoryAuthorities = [
     {
       title: "Virtual Assets Regulatory Authority (VARA)",
@@ -474,32 +399,10 @@ const CryptoVara = () => {
     "Authorities may request further clarifications or supplementary documentation during the review process.",
     "Ensure all documents are certified, notarized, or attested as required by UAE regulations.",
   ];
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -678,39 +581,7 @@ const CryptoVara = () => {
                 <span className="text-lime-500">VARA Registration</span>
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {complianceSteps.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.desc}</p>
-                  {item.points && (
-                    <div className="mt-3 border-t py-2 border-lime-800">
-                      {item.points.map((elem, id) => (
-                        <div key={id} className="flex  items-start gap-2">
-                          <div className="mt-2">
-                            <div className="size-2 bg-lime-950 rounded-full" />
-                          </div>
-                          <p className="font-Satoshi">{elem}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            <StepsTracker items={complianceSteps} />
           </div>
         </div>
       </div>
@@ -781,9 +652,7 @@ const CryptoVara = () => {
   );
 };
 
-const TradeFinancial = () => {
-  const params = useParams();
-  const path = usePathname();
+const TradeFinancial = ({ path, params }: { path: string; params: string }) => {
   const tradeFinanceServices = [
     {
       title: "Letters of Credit (LC)",
@@ -914,32 +783,10 @@ const TradeFinancial = () => {
       ],
     },
   ];
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1045,27 +892,7 @@ const TradeFinancial = () => {
                 UAE
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {tradeFinanceProcess.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <StepsTracker items={tradeFinanceProcess} />
           </div>
         </div>
       </div>
@@ -1125,9 +952,13 @@ const TradeFinancial = () => {
     </div>
   );
 };
-const CommercialFinancing = () => {
-  const params = useParams();
-  const path = usePathname();
+const CommercialFinancing = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const tradeFinanceServices = [
     {
       title: "Business Consulting Services",
@@ -1354,14 +1185,7 @@ const CommercialFinancing = () => {
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>

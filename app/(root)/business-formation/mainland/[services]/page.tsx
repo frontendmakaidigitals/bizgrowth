@@ -1,8 +1,6 @@
-"use client";
-import React, { useEffect, useState, useRef, Suspense } from "react";
-import { motion } from "motion/react";
+import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import Button from "../../../App_Chunks/Components/Button";
-import { usePathname, useSearchParams } from "next/navigation";
 import { MdLabelImportant } from "react-icons/md";
 import Banner from "../../../App_Chunks/Components/Banner";
 import {
@@ -15,158 +13,111 @@ import {
 import Link from "next/link";
 import data from "../../../App_Chunks/Components/mainland";
 import BreadCrumb from "../../../App_Chunks/Components/BreadCrumb";
-import { useParams } from "next/navigation";
-const Page = () => {
-  const searchParams = useSearchParams();
-  const path = usePathname();
-  const params = useParams();
-  const rawService = params?.services;
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
-  const target = searchParams.get("target");
+import { RevealUpRotate, RevealUp } from "../../../App_Chunks/Components/Reveal";
+import ScrollToTarget from "./ScrollToTarget";
+import StepsTracker from "./StepsTracker";
 
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      if (target) {
-        const targetElement = document.getElementById(target);
-        if (targetElement) {
-          targetElement.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    }, 200);
+type ServicesParams = Promise<{ services?: string | string[] }>;
 
-    return () => clearTimeout(timeoutId);
-  }, [target, searchParams]);
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
 
-  const [processData, setProcessData] = useState<(typeof data)[0] | null>(null);
-  useEffect(() => {
-    const matchingItem = data.find(
+export async function generateStaticParams() {
+  return data.map((item) => ({ services: item.name.toLowerCase() }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+
+  let metaInfo = {
+    title: "Business Setup in UAE - Mainland",
+    description:
+      "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+  };
+
+  switch (serviceName) {
+    case "Dubai-Mainland".toLowerCase():
+      metaInfo = {
+        title: "Start Your Company in Dubai Mainland, UAE",
+        description:
+          "At Biz Growth, we provide a wide range of services on business formation for entrepreneurs, startups, and established businesses looking to expand to Dubai Mainland.",
+      };
+      break;
+    case "Sharjah-Mainland".toLowerCase():
+      metaInfo = {
+        title: "Mainland Company Formation in Sharjah, UAE",
+        description:
+          "Whether you're looking to start a new business or expand your operations, our professional services ensure an efficient process for securing your Mainland license in Sharjah.",
+      };
+      break;
+    case "Abu-Dhabi-Mainland".toLowerCase():
+      metaInfo = {
+        title: "Setup Your Company in Abu Dhabi Mainland, UAE",
+        description:
+          "At Biz Growth, we provide a wide range of services for entrepreneurs, startups, and established businesses looking to expand to Abu Dhabi Mainland.",
+      };
+      break;
+    case "Ajman-Mainland".toLowerCase():
+      metaInfo = {
+        title: "Ajman Mainland Business Setup, UAE",
+        description:
+          "Ajman offers an attractive business environment for entrepreneurs and companies looking to start a company in the UAE Mainland. Whether starting a small business or setting up a large-scale operation, our professional team is here to guide you through every step.",
+      };
+      break;
+    case "Fujairah-Mainland".toLowerCase():
+      metaInfo = {
+        title: "Business Setup in Fujairah Mainland, UAE",
+        description:
+          "Fujairah offers an attractive business environment for entrepreneurs and companies looking to start a company in UAE Mainland. Whether you're starting a small business or setting up a large-scale operation, our professional team is here to guide you through every step.",
+      };
+      break;
+    default:
+      metaInfo = {
+        title: "Business Setup in UAE - Mainland",
+        description:
+          "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+      };
+      break;
+  }
+
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
+
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const breadcrumbParam = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/business-formation/mainland/${breadcrumbParam}`;
+
+  const processData =
+    data.find(
       (item) => item.name.toLowerCase() === serviceName?.toLowerCase(),
-    );
-    setProcessData(matchingItem || null); // Set the found item or null if no match
-
-    // Dynamic title and meta description based on query
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
-
-    switch (serviceName) {
-      case "Dubai-Mainland".toLowerCase():
-        metaInfo = {
-          title: "Start Your Company in Dubai Mainland, UAE",
-          description:
-            "At Biz Growth, we provide a wide range of services on business formation for entrepreneurs, startups, and established businesses looking to expand to Dubai Mainland.",
-        };
-        break;
-      case "Sharjah-Mainland".toLowerCase():
-        metaInfo = {
-          title: "Mainland Company Formation in Sharjah, UAE",
-          description:
-            "Whether you're looking to start a new business or expand your operations, our professional services ensure an efficient process for securing your Mainland license in Sharjah.",
-        };
-        break;
-      case "Abu-Dhabi-Mainland".toLowerCase():
-        metaInfo = {
-          title: "Setup Your Company in Abu Dhabi Mainland, UAE",
-          description:
-            "At Biz Growth, we provide a wide range of services for entrepreneurs, startups, and established businesses looking to expand to Abu Dhabi Mainland.",
-        };
-        break;
-      case "Ajman-Mainland".toLowerCase():
-        metaInfo = {
-          title: "Ajman Mainland Business Setup, UAE",
-          description:
-            "Ajman offers an attractive business environment for entrepreneurs and companies looking to start a company in the UAE Mainland. Whether starting a small business or setting up a large-scale operation, our professional team is here to guide you through every step.",
-        };
-        break;
-      case "Fujairah-Mainland".toLowerCase():
-        metaInfo = {
-          title: "Business Setup in Fujairah Mainland, UAE",
-          description:
-            "Fujairah offers an attractive business environment for entrepreneurs and companies looking to start a company in UAE Mainland. Whether you're starting a small business or setting up a large-scale operation, our professional team is here to guide you through every step.",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Business Setup in UAE - Mainland",
-          description:
-            "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-        };
-        break;
-    }
-
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
-
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]',
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
-
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
-
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]',
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [serviceName, data]);
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    ) || null;
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <Suspense fallback={null}>
+        <ScrollToTarget />
+      </Suspense>
+      <BreadCrumb path={path} params={breadcrumbParam} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>{processData?.heroTitle}</div>
@@ -193,21 +144,11 @@ const Page = () => {
           </p>
         </div>
 
-        <motion.div
-          transition={{ staggerChildren: 0.2 }}
-          className="my-10 grid grid-cols-1 lg:grid-cols-3 gap-5"
-        >
+        <div className="my-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
           {processData?.secondPoints.map((elem, index) => (
-            <motion.div
+            <RevealUpRotate
               key={index}
-              initial={{ y: 200, rotate: "10deg" }}
-              whileInView={{ y: 0, rotate: 0 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.08, 0.82, 0.17, 1],
-                delay: index * 0.02,
-              }}
-              viewport={{ once: true }}
+              index={index}
               className="w-full rounded-lg flex flex-col justify-between items-start bg-[#C2DAC2] p-5"
             >
               <div className="">
@@ -219,9 +160,9 @@ const Page = () => {
                 </p>
                 <p className="font-Satoshi text-lg mt-1">{elem.desc}</p>
               </div>
-            </motion.div>
+            </RevealUpRotate>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <div className="w-full container my-24">
@@ -230,19 +171,10 @@ const Page = () => {
           {processData?.thirdSubDesc}
         </p>
 
-        <motion.div
-          transition={{ staggerChildren: 0.2 }}
-          className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5"
-        >
+        <div className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5">
           {processData?.thirdPoints.map((elem, index) => (
-            <motion.div
+            <RevealUp
               key={index}
-              initial={{ y: 200 }}
-              whileInView={{ y: 0 }}
-              transition={{
-                duration: 0.8,
-              }}
-              viewport={{ once: true }}
               className="w-full relative border border-gray-300 gap-2 flex overflow-hidden justify-center p-5 items-start bg-linear-to-br from-[#DAFFEE] to-[#E2FCFF] rounded-xl"
             >
               <div className="w-full h-full absolute top-0 left-0">
@@ -257,43 +189,13 @@ const Page = () => {
                 </div>
               </div>
               <div className="relative z-20">{elem}</div>
-            </motion.div>
+            </RevealUp>
           ))}
-        </motion.div>
+        </div>
       </div>
       <div className="w-full container my-24">
         <div>{processData?.fourthTitle}</div>
-        <div className="mt-10 grid grid-cols-1 gap-5">
-          {processData?.fourthPoints.map((item, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                if (el) {
-                  stepsRefs.current[index] = el;
-                }
-              }}
-              className={`w-full p-5 border rounded-2xl ${
-                index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-              }`}
-            >
-              <p className="text-xl font-SplineSans">Step {index + 1}</p>
-              <p className="font-SplineSans font-medium mt-5 text-xl">
-                {item.title}
-              </p>
-              <p className="font-Satoshi mt-1 text-lg">{item.desc}</p>
-              {item.isPoints && item.points ? (
-                <ul className="font-Satoshi mt-3 py-3 border-t w-full border-lime-700">
-                  {item.points.map((elem, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <div className="bg-lime-800 rounded-full size-2" />
-                      {elem}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ))}
-        </div>
+        <StepsTracker items={processData?.fourthPoints ?? []} />
       </div>
       <div className="w-full container  my-24 py-14" id={"table"}>
         <div>{processData?.sixthTitle}</div>

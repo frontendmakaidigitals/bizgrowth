@@ -1,139 +1,104 @@
-"use client";
-import React, { useEffect, useState, useRef, Suspense } from "react";
+import React from "react";
+import type { Metadata } from "next";
 import Button from "@/app/(root)/App_Chunks/Components/Button";
 import { MdLabelImportant } from "react-icons/md";
 import Banner from "@/app/(root)/App_Chunks/Components/Banner";
 import data from "@/app/(root)/App_Chunks/Components/offshore";
 import Link from "next/link";
-import { useParams, usePathname } from "next/navigation";
 import BreadCrumb from "@/app/(root)/App_Chunks/Components/BreadCrumb";
-const Page = () => {
-  const params = useParams();
-  const path = usePathname();
-  const rawService = params?.services;
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
-  const [processData, setProcessData] = useState<(typeof data)[0] | null>(null);
-  useEffect(() => {
-    const matchingItem = data.find(
+import StepsTracker from "./StepsTracker";
+
+type ServicesParams = Promise<{ services?: string | string[] }>;
+
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
+
+export async function generateStaticParams() {
+  return data.map((item) => ({ services: item.name.toLowerCase() }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+
+  let metaInfo = {
+    title: "Business Setup in UAE - Mainland",
+    description:
+      "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+  };
+
+  switch (serviceName) {
+    case "Dubai-Offshore".toLowerCase():
+      metaInfo = {
+        title: "Dubai Offshore Company Formation | UAE",
+        description:
+          "Form your Dubai Offshore company with ease. Enjoy 100% foreign ownership, tax benefits, and access to global markets. Start your Dubai Offshore company setup today!",
+      };
+      break;
+    case "Jafza-Offshore".toLowerCase():
+      metaInfo = {
+        title: "Offshore Company Formation in JAFZA | UAE",
+        description:
+          "Set up your Offshore company in JAFZA, Dubai's leading free zone. Benefit from 100% ownership, tax exemptions, and access to international markets. Start your JAFZA Offshore company today!",
+      };
+      break;
+    case "Rak-ICC-Offshore".toLowerCase():
+      metaInfo = {
+        title: "RAK ICC Offshore Company Formation in UAE",
+        description:
+          "Form your Offshore company in RAK ICC, Ras Al Khaimah's premier offshore jurisdiction. Enjoy 100% ownership, tax benefits, and privacy protection. Start your RAK ICC Offshore company today!",
+      };
+      break;
+    case "Ajman-Offshore".toLowerCase():
+      metaInfo = {
+        title: "Ajman Offshore Company Formation in UAE",
+        description:
+          "Set up your Offshore company in Ajman, a cost-effective and flexible jurisdiction. Enjoy 100% ownership, tax advantages, and privacy protection. Start your Ajman Offshore company today!",
+      };
+      break;
+    default:
+      metaInfo = {
+        title: "Offshore Company Formation in UAE",
+        description:
+          "Explore the best offshore company formation options in the UAE. Enjoy 100% ownership, tax benefits, and access to global markets. Start your offshore company setup today!",
+      };
+      break;
+  }
+
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
+
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const rawServiceSlug = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/business-formation/offshore/${rawServiceSlug}`;
+
+  const processData =
+    data.find(
       (item) => item.name.toLowerCase() === serviceName?.toLowerCase(),
-    );
-    setProcessData(matchingItem || null); // Set the found item or null if no match
+    ) || null;
 
-    // Dynamic title and meta description based on query
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
-
-    switch (serviceName) {
-      case "Dubai-Offshore".toLowerCase():
-        metaInfo = {
-          title: "Dubai Offshore Company Formation | UAE",
-          description:
-            "Form your Dubai Offshore company with ease. Enjoy 100% foreign ownership, tax benefits, and access to global markets. Start your Dubai Offshore company setup today!",
-        };
-        break;
-      case "Jafza-Offshore".toLowerCase():
-        metaInfo = {
-          title: "Offshore Company Formation in JAFZA | UAE",
-          description:
-            "Set up your Offshore company in JAFZA, Dubai's leading free zone. Benefit from 100% ownership, tax exemptions, and access to international markets. Start your JAFZA Offshore company today!",
-        };
-        break;
-      case "Rak-ICC-Offshore".toLowerCase():
-        metaInfo = {
-          title: "RAK ICC Offshore Company Formation in UAE",
-          description:
-            "Form your Offshore company in RAK ICC, Ras Al Khaimah's premier offshore jurisdiction. Enjoy 100% ownership, tax benefits, and privacy protection. Start your RAK ICC Offshore company today!",
-        };
-        break;
-      case "Ajman-Offshore".toLowerCase():
-        metaInfo = {
-          title: "Ajman Offshore Company Formation in UAE",
-          description:
-            "Set up your Offshore company in Ajman, a cost-effective and flexible jurisdiction. Enjoy 100% ownership, tax advantages, and privacy protection. Start your Ajman Offshore company today!",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Offshore Company Formation in UAE",
-          description:
-            "Explore the best offshore company formation options in the UAE. Enjoy 100% ownership, tax benefits, and access to global markets. Start your offshore company setup today!",
-        };
-        break;
-    }
-
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
-
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]',
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
-
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
-
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]',
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [serviceName, data]);
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={rawServiceSlug} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>{processData?.heroTitle}</div>
@@ -211,37 +176,7 @@ const Page = () => {
       </div>
       <div className="w-full container my-24">
         <div>{processData?.fourthTitle}</div>
-        <div className="mt-10 grid grid-cols-1 gap-5">
-          {processData?.fourthPoints.map((item, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                if (el) {
-                  stepsRefs.current[index] = el;
-                }
-              }}
-              className={`w-full p-5 border rounded-2xl ${
-                index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-              }`}
-            >
-              <p className="text-xl font-SplineSans">Step {index + 1}</p>
-              <p className="font-SplineSans font-medium mt-3 text-xl">
-                {item.title}
-              </p>
-              <p className="font-Satoshi text-lg">{item.desc}</p>
-              {item.isPoints && "points" in item && item.points ? (
-                <ul className="font-Satoshi mt-3 py-3 border-t w-full border-lime-700">
-                  {item.points.map((elem, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <div className="bg-lime-800 rounded-full size-2" />
-                      {elem}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ))}
-        </div>
+        <StepsTracker items={processData?.fourthPoints ?? []} />
       </div>
       <div className="w-full container my-24">
         <div>{processData?.sixthTitle}</div>

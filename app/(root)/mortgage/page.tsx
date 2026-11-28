@@ -1,6 +1,5 @@
-"use client";
-import { motion } from "motion/react";
 import React from "react";
+import type { Metadata } from "next";
 import Heading from "../App_Chunks/Components/Heading";
 import {
   Building2,
@@ -11,6 +10,13 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Banner from "../App_Chunks/Components/Banner";
+import { RevealUpRotate } from "../App_Chunks/Components/Reveal";
+
+export const metadata: Metadata = {
+  title: "Mortgage & Property Financing Services | Biz Growth Consultancy",
+  description:
+    "At Biz Growth Consultancy, we make property financing simple, transparent, and stress-free. Our mortgage support service helps clients secure the right financing with faster processing, clear guidance, and end-to-end assistance.",
+};
 const page = () => {
   const mortgageServices = [
     {
@@ -96,16 +102,9 @@ const page = () => {
 
         <div className="grid lg:grid-cols-4 gap-8">
           {mortgageServices.map(({ title, description, icon: Icon }, index) => (
-            <motion.div
+            <RevealUpRotate
               key={index}
-              initial={{ y: 200, rotate: "10deg" }}
-              whileInView={{ y: 0, rotate: 0 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.08, 0.82, 0.17, 1],
-                delay: index * 0.02,
-              }}
-              viewport={{ once: true }}
+              index={index}
               className="w-full rounded-lg flex flex-col justify-between items-start bg-[#C2DAC2] p-5"
             >
               <div className="">
@@ -117,7 +116,7 @@ const page = () => {
                 </p>
                 <p className="font-Satoshi text-lg mt-1">{description}</p>
               </div>
-            </motion.div>
+            </RevealUpRotate>
           ))}
         </div>
       </section>

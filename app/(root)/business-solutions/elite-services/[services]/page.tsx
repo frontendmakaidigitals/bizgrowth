@@ -1,152 +1,139 @@
-"use client";
-import React, { useEffect, useState, Suspense, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import Button from "../../../App_Chunks/Components/Button";
 import { MdLabelImportant } from "react-icons/md";
 import Banner from "../../../App_Chunks/Components/Banner";
 import Heading from "../../../App_Chunks/Components/Heading";
-import { motion } from "motion/react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import BreadCrumb from "../../../App_Chunks/Components/BreadCrumb";
-const Page = () => {
-  const params = useParams();
-  const searchParams = useSearchParams();
-  const target = searchParams.get("target");
-  const rawService = params?.services;
+import { RevealUp } from "../../../App_Chunks/Components/Reveal";
+import StepsTracker from "./StepsTracker";
+import HoverCard from "./HoverCard";
+import ScrollToTarget from "./ScrollToTarget";
 
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      if (target) {
-        const targetElement = document.getElementById(target);
-        if (targetElement) {
-          console.log("Target:", target, targetElement);
-          targetElement.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    }, 200);
+type ServicesParams = Promise<{ services?: string | string[] }>;
 
-    return () => clearTimeout(timeoutId);
-  }, [target, searchParams]);
-  useEffect(() => {
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
 
-    switch (serviceName) {
-      case "golden visa":
-        metaInfo = {
-          title: "UAE Golden Visa Services | Long-term Residency",
-          description:
-            "Dubai invites you to secure your future with the prestigious Golden Visa. Whether you’re an investor, entrepreneur, professional, or outstanding student, we are here to make your Golden Visa application journey easy.",
-        };
-        break;
-      case "will formation":
-        metaInfo = {
-          title: "Will Writing & Registration Services in UAE",
-          description:
-            "Creating a will in the UAE is an essential step in ensuring your assets are protected, and your loved ones are provided for according to your wishes. Our expert Will formation service simplifies this process, offering peace of mind.",
-        };
-        break;
-      case "real estate":
-        metaInfo = {
-          title: "Real Estate Investment Consultants in UAE",
-          description:
-            "At Real Estate Investment Services, we provide expert guidance and opportunities to help you build, grow, and protect your wealth through property investments. Whether you're a first-time investor or a professional, we offer services to meet your needs.",
-        };
-        break;
-      case "wealth management":
-        metaInfo = {
-          title: "Wealth Management Services Company in UAE",
-          description:
-            "Managing wealth in the UAE also comes with its own unique set of challenges. Our wealth management services are designed to address these challenges and provide you with clear solutions to secure your financial future.",
-        };
-        break;
-      case "nominee director services":
-        metaInfo = {
-          title: "Nominee Director Services in Dubai",
-          description:
-            "We offer professional Nominee Director Services to ensure your company remains compliant, secure, and operates smoothly. Whether you’re a foreign investor or need a third-party director for privacy or confidentiality, our team provides a reliable solution.",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Expert Services in UAE | Biz Growth",
-          description:
-            "Explore a wide range of expert services in the UAE, including Golden Visa, Will formation, Real Estate investment, Wealth management, and Nominee Director services. Let Biz Growth guide you toward securing your future in the UAE.",
-        };
-        break;
-    }
+export async function generateStaticParams() {
+  return [
+    { services: "golden-visa" },
+    { services: "will-formation" },
+    { services: "real-estate" },
+    { services: "wealth-management" },
+    { services: "nominee-director-services" },
+  ];
+}
 
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
 
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]',
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
+  let metaInfo = {
+    title: "Business Setup in UAE - Mainland",
+    description:
+      "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+  };
 
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
+  switch (serviceName) {
+    case "golden visa":
+      metaInfo = {
+        title: "UAE Golden Visa Services | Long-term Residency",
+        description:
+          "Dubai invites you to secure your future with the prestigious Golden Visa. Whether you’re an investor, entrepreneur, professional, or outstanding student, we are here to make your Golden Visa application journey easy.",
+      };
+      break;
+    case "will formation":
+      metaInfo = {
+        title: "Will Writing & Registration Services in UAE",
+        description:
+          "Creating a will in the UAE is an essential step in ensuring your assets are protected, and your loved ones are provided for according to your wishes. Our expert Will formation service simplifies this process, offering peace of mind.",
+      };
+      break;
+    case "real estate":
+      metaInfo = {
+        title: "Real Estate Investment Consultants in UAE",
+        description:
+          "At Real Estate Investment Services, we provide expert guidance and opportunities to help you build, grow, and protect your wealth through property investments. Whether you're a first-time investor or a professional, we offer services to meet your needs.",
+      };
+      break;
+    case "wealth management":
+      metaInfo = {
+        title: "Wealth Management Services Company in UAE",
+        description:
+          "Managing wealth in the UAE also comes with its own unique set of challenges. Our wealth management services are designed to address these challenges and provide you with clear solutions to secure your financial future.",
+      };
+      break;
+    case "nominee director services":
+      metaInfo = {
+        title: "Nominee Director Services in Dubai",
+        description:
+          "We offer professional Nominee Director Services to ensure your company remains compliant, secure, and operates smoothly. Whether you’re a foreign investor or need a third-party director for privacy or confidentiality, our team provides a reliable solution.",
+      };
+      break;
+    default:
+      metaInfo = {
+        title: "Expert Services in UAE | Biz Growth",
+        description:
+          "Explore a wide range of expert services in the UAE, including Golden Visa, Will formation, Real Estate investment, Wealth management, and Nominee Director services. Let Biz Growth guide you toward securing your future in the UAE.",
+      };
+      break;
+  }
 
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]',
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [params.services]);
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
+
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const breadcrumbParam = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/business-solutions/elite-services/${breadcrumbParam}`;
+
   const renderComponent = () => {
     switch (serviceName) {
       case "golden-visa":
-        return <GoldenVisa />;
+        return <GoldenVisa path={path} params={breadcrumbParam} />;
       case "will-formation":
-        return <WillFormation />;
+        return <WillFormation path={path} params={breadcrumbParam} />;
       case "wealth-management":
-        return <WealthManagement />;
+        return <WealthManagement path={path} params={breadcrumbParam} />;
       case "nominee-director-services":
-        return <NomineeDirectory />;
+        return <NomineeDirectory path={path} params={breadcrumbParam} />;
       case "real-estate":
-        return <RealEstateInvestment />;
+        return <RealEstateInvestment path={path} params={breadcrumbParam} />;
       default:
         return <div>No matching component found</div>;
     }
   };
-  return <div>{renderComponent()}</div>;
+  return (
+    <div>
+      <Suspense fallback={null}>
+        <ScrollToTarget />
+      </Suspense>
+      {renderComponent()}
+    </div>
+  );
 };
 
-const GoldenVisa = () => {
-  const params = useParams();
-  const path = usePathname();
+const GoldenVisa = ({ path, params }: { path: string; params: string }) => {
   const selfPraise = [
     {
       icon: "/media/goldenVisa/resideny.png",
@@ -255,14 +242,7 @@ const GoldenVisa = () => {
 
   return (
     <div>
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -503,9 +483,7 @@ const GoldenVisa = () => {
   );
 };
 
-const WillFormation = () => {
-  const params = useParams();
-  const path = usePathname();
+const WillFormation = ({ path, params }: { path: string; params: string }) => {
   const willData = [
     {
       icon: "/media/Will Formation icon/balance.png",
@@ -679,33 +657,9 @@ const WillFormation = () => {
     },
   ];
 
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <div>
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -755,19 +709,10 @@ const WillFormation = () => {
 
       <div className="container w-full my-24">
         <Heading className="text-center! w-full">Our Expertise</Heading>
-        <motion.div
-          transition={{ staggerChildren: 0.2 }}
-          className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5"
-        >
+        <div className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5">
           {expertise.map((elem, index) => (
-            <motion.div
+            <RevealUp
               key={index}
-              initial={{ y: 200 }}
-              whileInView={{ y: 0 }}
-              transition={{
-                duration: 0.8,
-              }}
-              viewport={{ once: true }}
               className="w-full relative border border-gray-300 gap-2 flex overflow-hidden justify-center p-5 items-start bg-linear-to-br from-[#DAFFEE] to-[#E2FCFF] rounded-xl"
             >
               <div className="w-full h-full absolute top-0 left-0">
@@ -789,9 +734,9 @@ const WillFormation = () => {
                   {elem.desc}
                 </p>
               </div>
-            </motion.div>
+            </RevealUp>
           ))}
-        </motion.div>
+        </div>
       </div>
       <div className="bg-lime-100 py-14 my-24">
         <div className="container w-full ">
@@ -800,11 +745,7 @@ const WillFormation = () => {
             <span className="text-lime-500">Non-Muslim Wills</span>
           </Heading>
           <div className="w-full mt-9 grid grid-cols-1 lg:grid-cols-2 gap-7">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.8, type: "spring" }}
-              className="w-full bg-slate-50 border border-gray-300 rounded-lg p-5"
-            >
+            <HoverCard className="w-full bg-slate-50 border border-gray-300 rounded-lg p-5">
               <h2 className="text-2xl text-center text-lime-800 font-SplineSans font-semibold">
                 {nonMuslimDifference.title}
               </h2>
@@ -824,12 +765,8 @@ const WillFormation = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.8, type: "spring" }}
-              className="w-full bg-slate-50 border border-gray-300 rounded-lg p-5"
-            >
+            </HoverCard>
+            <HoverCard className="w-full bg-slate-50 border border-gray-300 rounded-lg p-5">
               <h2 className="text-2xl text-center text-lime-800 font-SplineSans font-semibold">
                 {muslimDifference.title}
               </h2>
@@ -849,7 +786,7 @@ const WillFormation = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </HoverCard>
           </div>
         </div>
         <div className="container w-full mt-14">
@@ -916,27 +853,12 @@ const WillFormation = () => {
         </div>
       </div>
       <div className="container w-full my-24">
-        <div className="mt-10 grid grid-cols-1 gap-5">
-          {willFormationSteps.map((item, index) => (
-            <div
-              key={index}
-              ref={(el) => {
-                if (el) {
-                  stepsRefs.current[index] = el;
-                }
-              }}
-              className={`w-full p-5 border rounded-2xl ${
-                index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-              }`}
-            >
-              <p className="text-xl font-SplineSans">Step {index + 1}</p>
-              <p className="font-SplineSans font-medium mt-3 text-xl">
-                {item.step}
-              </p>
-              <p className="font-Satoshi text-lg">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+        <StepsTracker
+          items={willFormationSteps.map((item) => ({
+            title: item.step,
+            desc: item.desc,
+          }))}
+        />
       </div>
       <Banner
         title={"Secure Your Future Today"}
@@ -947,9 +869,13 @@ const WillFormation = () => {
     </div>
   );
 };
-const RealEstateInvestment = () => {
-  const params = useParams();
-  const path = usePathname();
+const RealEstateInvestment = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const realEstateData = [
     {
       icon: "/media/Will Formation icon/growth.png",
@@ -1174,14 +1100,7 @@ const RealEstateInvestment = () => {
 
   return (
     <div>
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1383,9 +1302,13 @@ const RealEstateInvestment = () => {
     </div>
   );
 };
-const WealthManagement = () => {
-  const params = useParams();
-  const path = usePathname();
+const WealthManagement = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const wealthServices = [
     {
       icon: "/media/Will Formation icon/investment.png",
@@ -1541,33 +1464,9 @@ const WealthManagement = () => {
       ],
     },
   ];
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <div>
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1645,19 +1544,10 @@ const WealthManagement = () => {
           <Heading className="text-center! w-full">
             Why <span className="text-lime-500">Choose</span> us?
           </Heading>
-          <motion.div
-            transition={{ staggerChildren: 0.2 }}
-            className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5"
-          >
+          <div className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5">
             {selfPraise.map((elem, index) => (
-              <motion.div
+              <RevealUp
                 key={index}
-                initial={{ y: 200 }}
-                whileInView={{ y: 0 }}
-                transition={{
-                  duration: 0.8,
-                }}
-                viewport={{ once: true }}
                 className="w-full relative border border-gray-300 gap-2 flex overflow-hidden justify-center p-5 items-start bg-linear-to-br from-[#DAFFEE] to-[#E2FCFF] rounded-xl"
               >
                 <div className="w-full h-full absolute top-0 left-0">
@@ -1679,9 +1569,9 @@ const WealthManagement = () => {
                     {elem.desc}
                   </p>
                 </div>
-              </motion.div>
+              </RevealUp>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
       <div className="w-full my-24">
@@ -1690,27 +1580,7 @@ const WealthManagement = () => {
             Our <span className="text-lime-500">Approach</span>{" "}
           </Heading>
           <div className=" w-full ">
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {ourApproachStep.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium mt-3 text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <StepsTracker items={ourApproachStep} />
           </div>
         </div>
       </div>
@@ -1773,9 +1643,13 @@ const WealthManagement = () => {
     </div>
   );
 };
-const NomineeDirectory = () => {
-  const params = useParams();
-  const path = usePathname();
+const NomineeDirectory = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const whyChoose = [
     {
       icon: "/media/Will Formation icon/balance.png",
@@ -1898,33 +1772,9 @@ const NomineeDirectory = () => {
       docs: "For offshore or free zone companies, include the relevant certificates, licenses, and other documents required by the specific jurisdiction.",
     },
   ];
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <div>
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -2005,19 +1855,10 @@ const NomineeDirectory = () => {
             <span className="text-lime-500">Nominee Director Services</span> in
             the UAE?
           </Heading>
-          <motion.div
-            transition={{ staggerChildren: 0.2 }}
-            className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5"
-          >
+          <div className="grid grid-cols-1 mt-14 lg:grid-cols-3 gap-5">
             {NomineeBenefits.map((elem, index) => (
-              <motion.div
+              <RevealUp
                 key={index}
-                initial={{ y: 200 }}
-                whileInView={{ y: 0 }}
-                transition={{
-                  duration: 0.8,
-                }}
-                viewport={{ once: true }}
                 className="w-full relative border border-gray-300 gap-2 flex overflow-hidden justify-center p-5 items-start bg-linear-to-br from-[#DAFFEE] to-[#E2FCFF] rounded-xl"
               >
                 <div className="w-full h-full absolute top-0 left-0">
@@ -2039,9 +1880,9 @@ const NomineeDirectory = () => {
                     {elem.desc}
                   </p>
                 </div>
-              </motion.div>
+              </RevealUp>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
       <div className="w-full my-24">
@@ -2052,27 +1893,7 @@ const NomineeDirectory = () => {
             Works in the UAE
           </Heading>
           <div className=" w-full ">
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {nomineeDirectorProcess.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium mt-3 text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <StepsTracker items={nomineeDirectorProcess} />
           </div>
         </div>
       </div>

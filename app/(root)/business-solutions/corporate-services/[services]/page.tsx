@@ -1,165 +1,169 @@
-"use client";
-import { useParams } from "next/navigation";
-import React, { useEffect, useState, useRef, Suspense } from "react";
+import type { Metadata } from "next";
+import React, { Suspense } from "react";
 import Button from "../../../App_Chunks/Components/Button";
-import { usePathname, useSearchParams } from "next/navigation";
 import Banner from "../../../App_Chunks/Components/Banner";
 import Heading from "../../../App_Chunks/Components/Heading";
 import Link from "next/link";
 import BreadCrumb from "../../../App_Chunks/Components/BreadCrumb";
-const Page = () => {
-  const params = useParams();
-  const searchParams = useSearchParams();
-  const target = searchParams.get("target");
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      if (target) {
-        const targetElement = document.getElementById(target);
-        if (targetElement) {
-          console.log("Target:", target, targetElement);
-          targetElement.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    }, 200);
+import ScrollToTarget from "./ScrollToTarget";
+import {
+  VisaProStepsTracker,
+  AttestationStepsTracker,
+  ProductRegistrationStepsTracker,
+} from "./StepsTracker";
 
-    return () => clearTimeout(timeoutId);
-  }, [target, searchParams]);
-  useEffect(() => {
-    let metaInfo = {
-      title: "Business Setup in UAE - Mainland",
-      description:
-        "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
-    };
+type ServicesParams = Promise<{ services?: string | string[] }>;
 
-    switch (params.services) {
-      case "PRO & Visa Services":
-        metaInfo = {
-          title: "PRO Services in the UAE",
-          description:
-            "Simplify your visa and PRO processes with the help of our experienced team. Whether you’re expanding your business or managing employee visas, we are here to support you every step of the way.",
-        };
-        break;
-      case "Attestation & Legalisation":
-        metaInfo = {
-          title: "Attestation & Legalization Service in UAE",
-          description:
-            "Biz Growth, is your trusted partner for professional attestation and legalization services. We make the complex process of authenticating your documents simple, fast, and hassle-free.",
-        };
-        break;
-      case "Office space solution":
-        metaInfo = {
-          title: "Office Space Solutions in Dubai, UAE",
-          description:
-            "At Biz Growth, we understand that your workspace is more than just a place to work – it’s where ideas thrive, businesses grow, and connections are made. We’re committed to helping you find the perfect office space to meet your needs.",
-        };
-        break;
-      case "Product Registration":
-        metaInfo = {
-          title: "Product Registration Service in UAE",
-          description:
-            "Don’t let complex regulations slow you down. Partner with Biz Growth to simplify your product registration process and bring your products to market quickly and efficiently.",
-        };
-        break;
-      case "Corporate Structuring":
-        metaInfo = {
-          title: "Corporate Structuring Service in UAE",
-          description:
-            "Whether you’re a startup, an expanding business, or a large enterprise, our Corporate Structuring Services help you design and implement the ideal structure to optimize operations, reduce risks, and maximize value.",
-        };
-        break;
-      case "HR Solution":
-        metaInfo = {
-          title: "HR Solutions For Your Business in UAE",
-          description:
-            "Our HR solutions are designed to support your business at every stage, ensuring your workforce remains your most valuable asset.",
-        };
-        break;
-      case "Design & Marketing Services":
-        metaInfo = {
-          title: "Design and Marketing Services For Your Business in UAE",
-          description:
-            "Our HR solutions are designed to support your business at every stage, ensuring your workforce remains your most valuable asset.",
-        };
-        break;
-      default:
-        metaInfo = {
-          title: "Expert Services for Your Business in the UAE",
-          description:
-            "Biz Growth offers a wide range of services including PRO Services, attestation & legalization, office space solutions, product registration, corporate structuring, HR solutions, and design & marketing services. Let us help your business thrive.",
-        };
-        break;
-    }
+const resolveServiceName = (rawService?: string | string[]) => {
+  if (!rawService) return "";
+  return decodeURIComponent(
+    Array.isArray(rawService) ? rawService[0] : rawService,
+  );
+};
 
-    // Dynamically update the document metadata based on the selected location
-    if (metaInfo) {
-      // Set the document title
-      document.title = metaInfo.title;
+export async function generateStaticParams() {
+  return [
+    { services: "pro-and-visa-services" },
+    { services: "attestation-and-legalisation" },
+    { services: "office-space-solution" },
+    { services: "product-registration" },
+    { services: "corporate-structuring" },
+    { services: "hr-solution" },
+    { services: "design-and-marketing-services" },
+  ];
+}
 
-      // Set the meta description
-      const metaDescription = document.querySelector(
-        'meta[name="description"]'
-      );
-      if (metaDescription) {
-        metaDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newMetaDescription = document.createElement("meta");
-        newMetaDescription.setAttribute("name", "description");
-        newMetaDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newMetaDescription);
-      }
+export async function generateMetadata({
+  params,
+}: {
+  params: ServicesParams;
+}): Promise<Metadata> {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
 
-      // Optionally, you can add Open Graph meta tags as well:
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        ogTitle.setAttribute("content", metaInfo.title);
-      } else {
-        const newOgTitle = document.createElement("meta");
-        newOgTitle.setAttribute("property", "og:title");
-        newOgTitle.setAttribute("content", metaInfo.title);
-        document.head.appendChild(newOgTitle);
-      }
-
-      const ogDescription = document.querySelector(
-        'meta[property="og:description"]'
-      );
-      if (ogDescription) {
-        ogDescription.setAttribute("content", metaInfo.description);
-      } else {
-        const newOgDescription = document.createElement("meta");
-        newOgDescription.setAttribute("property", "og:description");
-        newOgDescription.setAttribute("content", metaInfo.description);
-        document.head.appendChild(newOgDescription);
-      }
-    }
-  }, [params.services]);
-  const rawService = params?.services;
-
-  const serviceName = rawService
-    ? decodeURIComponent(Array.isArray(rawService) ? rawService[0] : rawService)
-    : "";
+  let metaInfo = {
+    title: "Business Setup in UAE - Mainland",
+    description:
+      "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
+  };
 
   switch (serviceName) {
-    case "PRO-and-Visa-Services".toLowerCase():
-      return <VisaPro />;
-    case "Attestation-and-Legalisation".toLowerCase():
-      return <Attestation />;
-    case "Office-space-solution".toLowerCase():
-      return <OfficeSpace />;
-    case "Product-Registration".toLowerCase():
-      return <ProductRegistration />;
-    case "Design-and-Marketing-Services".toLowerCase():
-      return <DesignMarketing />;
-    case "HR-Solution".toLowerCase():
-      return <HrSolutions />;
-    case "Corporate-Structuring".toLowerCase():
-      return <CorporateStructuring />;
+    case "PRO & Visa Services":
+      metaInfo = {
+        title: "PRO Services in the UAE",
+        description:
+          "Simplify your visa and PRO processes with the help of our experienced team. Whether you’re expanding your business or managing employee visas, we are here to support you every step of the way.",
+      };
+      break;
+    case "Attestation & Legalisation":
+      metaInfo = {
+        title: "Attestation & Legalization Service in UAE",
+        description:
+          "Biz Growth, is your trusted partner for professional attestation and legalization services. We make the complex process of authenticating your documents simple, fast, and hassle-free.",
+      };
+      break;
+    case "Office space solution":
+      metaInfo = {
+        title: "Office Space Solutions in Dubai, UAE",
+        description:
+          "At Biz Growth, we understand that your workspace is more than just a place to work – it’s where ideas thrive, businesses grow, and connections are made. We’re committed to helping you find the perfect office space to meet your needs.",
+      };
+      break;
+    case "Product Registration":
+      metaInfo = {
+        title: "Product Registration Service in UAE",
+        description:
+          "Don’t let complex regulations slow you down. Partner with Biz Growth to simplify your product registration process and bring your products to market quickly and efficiently.",
+      };
+      break;
+    case "Corporate Structuring":
+      metaInfo = {
+        title: "Corporate Structuring Service in UAE",
+        description:
+          "Whether you’re a startup, an expanding business, or a large enterprise, our Corporate Structuring Services help you design and implement the ideal structure to optimize operations, reduce risks, and maximize value.",
+      };
+      break;
+    case "HR Solution":
+      metaInfo = {
+        title: "HR Solutions For Your Business in UAE",
+        description:
+          "Our HR solutions are designed to support your business at every stage, ensuring your workforce remains your most valuable asset.",
+      };
+      break;
+    case "Design & Marketing Services":
+      metaInfo = {
+        title: "Design and Marketing Services For Your Business in UAE",
+        description:
+          "Our HR solutions are designed to support your business at every stage, ensuring your workforce remains your most valuable asset.",
+      };
+      break;
     default:
-      return <div>No Data found</div>;
+      metaInfo = {
+        title: "Expert Services for Your Business in the UAE",
+        description:
+          "Biz Growth offers a wide range of services including PRO Services, attestation & legalization, office space solutions, product registration, corporate structuring, HR solutions, and design & marketing services. Let us help your business thrive.",
+      };
+      break;
   }
+
+  return {
+    title: metaInfo.title,
+    description: metaInfo.description,
+    openGraph: {
+      title: metaInfo.title,
+      description: metaInfo.description,
+    },
+  };
+}
+
+const Page = async ({ params }: { params: ServicesParams }) => {
+  const { services } = await params;
+  const serviceName = resolveServiceName(services);
+  const breadcrumbParam = Array.isArray(services)
+    ? services[0]
+    : (services ?? "");
+  const path = `/business-solutions/corporate-services/${breadcrumbParam}`;
+
+  let content: React.ReactNode;
+  switch (serviceName) {
+    case "PRO-and-Visa-Services".toLowerCase():
+      content = <VisaPro path={path} params={breadcrumbParam} />;
+      break;
+    case "Attestation-and-Legalisation".toLowerCase():
+      content = <Attestation path={path} params={breadcrumbParam} />;
+      break;
+    case "Office-space-solution".toLowerCase():
+      content = <OfficeSpace path={path} params={breadcrumbParam} />;
+      break;
+    case "Product-Registration".toLowerCase():
+      content = <ProductRegistration path={path} params={breadcrumbParam} />;
+      break;
+    case "Design-and-Marketing-Services".toLowerCase():
+      content = <DesignMarketing path={path} params={breadcrumbParam} />;
+      break;
+    case "HR-Solution".toLowerCase():
+      content = <HrSolutions path={path} params={breadcrumbParam} />;
+      break;
+    case "Corporate-Structuring".toLowerCase():
+      content = (
+        <CorporateStructuring path={path} params={breadcrumbParam} />
+      );
+      break;
+    default:
+      content = <div>No Data found</div>;
+      break;
+  }
+
+  return (
+    <>
+      <Suspense fallback={null}>
+        <ScrollToTarget />
+      </Suspense>
+      {content}
+    </>
+  );
 };
-const VisaPro = () => {
-  const params = useParams();
-  const path = usePathname();
+const VisaPro = ({ path, params }: { path: string; params: string }) => {
   const benefits = [
     {
       title: "Save Time and Focus on Your Business",
@@ -356,32 +360,9 @@ const VisaPro = () => {
     },
   ];
 
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -521,42 +502,7 @@ const VisaPro = () => {
                 Follow
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {processSteps.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium text-xl mt-5">
-                    {item.step}
-                  </p>
-                  <p className="font-Satoshi text-lg">{item.description}</p>
-                  {item.details && (
-                    <div>
-                      {item.details.map((detail, index) => (
-                        <div
-                          key={index}
-                          className="flex mt-2 font-Satoshi font-medium items-start gap-2"
-                        >
-                          <div>
-                            <div className="size-2 bg-lime-700 rounded-full mt-2" />
-                          </div>
-                          <div>{detail}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            <VisaProStepsTracker items={processSteps} />
           </div>
         </div>
       </div>
@@ -593,10 +539,7 @@ const VisaPro = () => {
     </div>
   );
 };
-const Attestation = () => {
-  const params = useParams();
-  const path = usePathname();
-
+const Attestation = ({ path, params }: { path: string; params: string }) => {
   const attestationServices = [
     {
       title: "Educational Document Attestation",
@@ -700,32 +643,9 @@ const Attestation = () => {
     },
   ];
 
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -822,29 +742,7 @@ const Attestation = () => {
                 Our <span className="text-lime-500">Process</span>
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {attestationProcessSteps.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium mt-3 text-xl">
-                    {item.title}
-                  </p>
-                  <p className="font-Satoshi text-lg mt-1">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <AttestationStepsTracker items={attestationProcessSteps} />
           </div>
         </div>
       </div>
@@ -880,10 +778,7 @@ const Attestation = () => {
     </div>
   );
 };
-const OfficeSpace = () => {
-  const params = useParams();
-  const path = usePathname();
-
+const OfficeSpace = ({ path, params }: { path: string; params: string }) => {
   const uaeBusinessAdvantages = [
     {
       icon: "/media/Will Formation icon/location-pin.png",
@@ -1019,14 +914,7 @@ const OfficeSpace = () => {
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1185,9 +1073,13 @@ const OfficeSpace = () => {
     </div>
   );
 };
-const ProductRegistration = () => {
-  const params = useParams();
-  const path = usePathname();
+const ProductRegistration = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const uaeProductRegistrationBenefits = [
     {
       benefit: "Compliance with UAE Regulations",
@@ -1422,32 +1314,9 @@ const ProductRegistration = () => {
 
   const tableHeader = ["Document Type", "Description", "Applicable Products"];
 
-  const [currentStep, setCurrentStep] = useState(0);
-  const stepsRefs = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      const stepOffsets = stepsRefs.current.map((ref) => ref.offsetTop);
-      for (let i = 0; i < stepOffsets.length; i++) {
-        if (scrollPosition >= stepOffsets[i] - 200) {
-          setCurrentStep(i);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1568,29 +1437,9 @@ const ProductRegistration = () => {
                 Process{" "}
               </Heading>
             </div>
-            <div className="mt-10 grid grid-cols-1 gap-5">
-              {productRegistrationProcess.map((item, index) => (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    if (el) {
-                      stepsRefs.current[index] = el;
-                    }
-                  }}
-                  className={`w-full p-5 border rounded-2xl ${
-                    index <= currentStep ? "bg-[#dcedc8]" : "bg-slate-200"
-                  }`}
-                >
-                  <p className="text-xl font-SplineSans">Step {index + 1}</p>
-                  <p className="font-SplineSans font-medium mt-3 text-xl">
-                    {item.step}
-                  </p>
-                  <p className="font-Satoshi text-lg mt-1">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <ProductRegistrationStepsTracker
+              items={productRegistrationProcess}
+            />
           </div>
         </div>
       </div>
@@ -1644,10 +1493,13 @@ const ProductRegistration = () => {
     </div>
   );
 };
-const DesignMarketing = () => {
-  const params = useParams();
-  const path = usePathname();
-
+const DesignMarketing = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const benefits = [
     {
       title: "Access to Expertise",
@@ -1770,14 +1622,7 @@ const DesignMarketing = () => {
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -1920,9 +1765,7 @@ const DesignMarketing = () => {
     </div>
   );
 };
-const HrSolutions = () => {
-  const params = useParams();
-  const path = usePathname();
+const HrSolutions = ({ path, params }: { path: string; params: string }) => {
   const hrSolutions = [
     {
       service: "Standard Recruitment Processes",
@@ -2014,14 +1857,7 @@ const HrSolutions = () => {
   ];
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
@@ -2146,9 +1982,13 @@ const HrSolutions = () => {
     </div>
   );
 };
-const CorporateStructuring = () => {
-  const params = useParams();
-  const path = usePathname();
+const CorporateStructuring = ({
+  path,
+  params,
+}: {
+  path: string;
+  params: string;
+}) => {
   const corporateStructuringBenefits = [
     {
       benefit: "Navigating Legal and Regulatory Frameworks",
@@ -2349,14 +2189,7 @@ const CorporateStructuring = () => {
 
   return (
     <div className="w-full">
-      <BreadCrumb
-        path={path}
-        params={
-          Array.isArray(params?.services)
-            ? params.services[0]
-            : (params?.services ?? "")
-        }
-      />
+      <BreadCrumb path={path} params={params} />
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
