@@ -1,8 +1,32 @@
 import React from "react";
+import type { Metadata } from "next";
+import { webPageJsonLd } from "../App_Chunks/lib/seo";
+
+const TITLE = "Privacy Policy | Biz Growth Consultancy";
+const DESCRIPTION =
+  "Learn how Biz Growth collects, uses, and protects your information when you use our website and services.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+};
 
 const PrivacyPolicy = () => {
+  const jsonLd = webPageJsonLd({
+    name: TITLE,
+    description: DESCRIPTION,
+    path: "/privacy-policy",
+  });
+
   return (
     <div className="container mx-auto p-6 bg-white rounded-lg text-gray-800">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <h1 className="text-3xl font-bold text-center mb-6">Privacy Policy</h1>
       <p className="text-sm text-gray-600 text-center mb-8">
         Effective Date: 07/01/2025
@@ -133,9 +157,9 @@ const PrivacyPolicy = () => {
         </h2>
         <p>
           We may update this Privacy Policy from time to time. Changes will be
-          posted on this page with the &quot;Effective Date&quot; updated. Your continued
-          use of the Site after any changes constitutes your acceptance of the
-          revised policy.
+          posted on this page with the &quot;Effective Date&quot; updated. Your
+          continued use of the Site after any changes constitutes your
+          acceptance of the revised policy.
         </p>
       </section>
 

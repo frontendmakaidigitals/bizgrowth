@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { BlogClient } from "./components/blog-client";
+import { webPageJsonLd } from "../App_Chunks/lib/seo";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
@@ -8,6 +9,9 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Blog — Ideas That Inspire",
   description: "Read our latest articles, guides, and insights.",
+  alternates: {
+    canonical: "/blogs",
+  },
   openGraph: {
     title: "Blog — Ideas That Inspire",
     description: "Read our latest articles, guides, and insights.",
@@ -65,13 +69,19 @@ async function getData() {
 export default async function BlogPage() {
   const { posts, categories, tags } = await getData();
   const latest = posts.slice(0, 3);
- 
+  const jsonLd = webPageJsonLd({
+    name: "Blog — Ideas That Inspire",
+    description: "Read our latest articles, guides, and insights.",
+    path: "/blogs",
+  });
 
   return (
     <div className="min-h-screen bg-background">
-      <BlogClient
-        posts={posts}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <BlogClient posts={posts} />
     </div>
   );
 }

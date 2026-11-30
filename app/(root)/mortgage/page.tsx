@@ -11,13 +11,25 @@ import {
 } from "lucide-react";
 import Banner from "../App_Chunks/Components/Banner";
 import { RevealUpRotate } from "../App_Chunks/Components/Reveal";
+import { serviceJsonLd } from "../App_Chunks/lib/seo";
+
+const TITLE = "Mortgage & Property Financing Services | Biz Growth Consultancy";
+const DESCRIPTION =
+  "At Biz Growth Consultancy, we make property financing simple, transparent, and stress-free. Our mortgage support service helps clients secure the right financing with faster processing, clear guidance, and end-to-end assistance.";
 
 export const metadata: Metadata = {
-  title: "Mortgage & Property Financing Services | Biz Growth Consultancy",
-  description:
-    "At Biz Growth Consultancy, we make property financing simple, transparent, and stress-free. Our mortgage support service helps clients secure the right financing with faster processing, clear guidance, and end-to-end assistance.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: {
+    canonical: "/mortgage",
+  },
 };
 const page = () => {
+  const jsonLd = serviceJsonLd({
+    name: TITLE,
+    description: DESCRIPTION,
+    path: "/mortgage",
+  });
   const mortgageServices = [
     {
       title: "Off-Plan Finance",
@@ -61,6 +73,10 @@ const page = () => {
   ];
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="pt-14">
         <div className="container grid items-center grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
@@ -73,7 +89,7 @@ const page = () => {
               At Biz Growth Consultancy, we make property financing simple,
               transparent, and stress‑free. Our mortgage support service helps
               clients secure the right financing with faster processing, clear
-              guidance, and end‑to‑end assistance.  
+              guidance, and end‑to‑end assistance.
             </p>
           </div>
           <div
