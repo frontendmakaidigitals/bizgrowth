@@ -81,6 +81,7 @@ export function metadataFor(slug: string): Metadata {
       canonical: path,
     },
     openGraph: {
+      siteName: "Biz Growth Consultancy",
       title: metaInfo.title,
       description: metaInfo.description,
     },

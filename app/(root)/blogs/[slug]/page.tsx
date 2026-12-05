@@ -59,6 +59,7 @@
           : url,
       },
       openGraph: {
+        siteName: "Biz Growth Consultancy",
         title: post.ogTitle ?? title,
         description: post.ogDescription ?? description,
         url,

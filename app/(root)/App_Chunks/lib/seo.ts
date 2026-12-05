@@ -41,11 +41,62 @@ export function webPageJsonLd({
   };
 }
 
+export const SITE_NAME = "Biz Growth Consultancy";
+
+// Single source of truth for the business phone number (E.164 + display form).
+export const PHONE_E164 = "+971559391238";
+export const PHONE_DISPLAY = "+971 55 939 1238";
+
+export const SOCIAL_PROFILES = [
+  "https://www.facebook.com/profile.php?id=61571182376298",
+  "https://www.instagram.com/bizgrowthconsultancy",
+  "https://www.linkedin.com/company/biz-growth-management-consultancy",
+  "https://www.youtube.com/channel/UClP4eQveraGLOcvVA_KCKZA",
+];
+
 export function organizationJsonLd() {
   return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Biz Growth Consultancy",
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    alternateName: ["Biz Growth", "BizGrowth Consultancy"],
     url: SITE_URL,
+    logo: `${SITE_URL}/PrimaryLogo/Logo.png`,
+    image: `${SITE_URL}/PrimaryLogo/Logo.png`,
+    email: "info@bizgrowthconsultancy.com",
+    telephone: PHONE_E164,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Office 3307, Churchill Towers, Business Bay",
+      addressLocality: "Dubai",
+      addressCountry: "AE",
+    },
+    areaServed: "AE",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: PHONE_E164,
+      contactType: "customer service",
+      areaServed: "AE",
+      availableLanguage: ["English"],
+    },
+    sameAs: SOCIAL_PROFILES,
+  };
+}
+
+export function homepageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: "Biz Growth",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+      },
+      organizationJsonLd(),
+    ],
   };
 }

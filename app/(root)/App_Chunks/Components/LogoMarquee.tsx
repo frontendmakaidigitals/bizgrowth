@@ -159,7 +159,7 @@ const LogoMarquee = () => {
   return (
     <div className="mb-20 bg-white py-16">
       {" "}
-      <Marquee pauseOnHover className="[--duration:60s]">
+      <Marquee pauseOnHover repeat={2} className="[--duration:60s]">
         {reviews.map((review, index) => (
           <div
             key={index}
@@ -168,11 +168,18 @@ const LogoMarquee = () => {
             <div className="absolute w-full h-full top-0 left-0">
               <img
                 src={"/media/gggrain.svg"}
+                alt=""
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="w-[300px] relative z-10">
-              <img className=" w-full h-full object-cover " src={review.img} />
+              <img
+                className=" w-full h-full object-cover "
+                src={review.img}
+                alt={`Client logo ${index + 1}`}
+                loading="lazy"
+              />
             </div>
           </div>
         ))}
@@ -186,12 +193,16 @@ const LogoMarquee = () => {
       <div className="w-full hidden  container lg:flex justify-center  mt-5">
         <img
           src={"/media/Process.svg"}
+          alt="Our business setup process"
+          loading="lazy"
           className="w-full h-full object-cover border rounded-xl border-slate-200 "
         />
       </div>
       <div className="w-full lg:hidden container flex justify-center  mt-10">
         <img
           src={"/media/Process-mobl.svg"}
+          alt="Our business setup process"
+          loading="lazy"
           className="w-full h-full object-cover   rounded-xl "
         />
       </div>

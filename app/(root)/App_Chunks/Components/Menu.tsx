@@ -1,17 +1,18 @@
 // src/components/Menu.tsx
-"use client";
-import React, { useState } from "react";
+import React from "react";
 import { IoChevronDown } from "react-icons/io5";
-import { AnimatePresence, motion } from "motion/react"; // Import motion
-import { Menus } from "./Menus"; // Import Menus
+import { Menus } from "./Menus";
 import Link from "next/link";
-const Menu = () => {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
+// Dropdown panels are always rendered in the server HTML (hidden with CSS
+// until hover/focus) so crawlers can see and follow every service link.
+const Menu = () => {
   return (
-    <div className="hidden lg:flex  justify-center items-center font-Satoshi tracking-tight gap-2">
+    <nav
+      aria-label="Main"
+      className="hidden lg:flex  justify-center items-center font-Satoshi tracking-tight gap-2"
+    >
       {Menus.map((menu, index) =>
-        // If the menu item has no dropdown, just render a link
         !menu.dropdown ? (
           <Link
             key={index}
@@ -21,96 +22,83 @@ const Menu = () => {
             {menu.name}
           </Link>
         ) : (
-          <div
-            key={index}
-            className="group relative"
-            onMouseEnter={() => setOpenDropdown(menu.name)} // Set dropdown to open when hovered
-            onMouseLeave={() => setOpenDropdown(null)} // Close dropdown when mouse leaves
-          >
-            <p className="px-3 py-1 text-[.9rem] xl:text-[.94rem] xxl:text-[1.03rem] text-[#12250a] hover:bg-[#dcedc8] font-semibold cursor-default transition-all duration-300  flex items-center rounded-md gap-1">
+          <div key={index} className="group relative">
+            <button
+              type="button"
+              aria-haspopup="true"
+              className="px-3 py-1 text-[.9rem] xl:text-[.94rem] xxl:text-[1.03rem] text-[#12250a] hover:bg-[#dcedc8] font-semibold cursor-default transition-all duration-300  flex items-center rounded-md gap-1"
+            >
               {menu.name}{" "}
-              <IoChevronDown
-                className="mt-0"
-                style={{
-                  rotate: openDropdown === menu.name ? "180deg" : "0deg",
-                }}
-              />
-            </p>
+              <IoChevronDown className="mt-0 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
+            </button>
 
-            {/* Dropdown Menu with Framer Motion */}
-            <AnimatePresence>
-              {openDropdown === menu.name && (
-                <motion.div
-                  className={`absolute flex flex-col top-10 ${index !== 3 && "-left-full"} z-30 bg-[#c5e1a5] 
-    ${index === 3 ? "max-w-5xl" : index === 2 ? "w-[900px]" : "w-[600px]"} 
-    shadow-xl rounded-sm p-6`}
-                  initial={{ y: -20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
+            <div
+              className={`absolute flex flex-col top-10 ${index !== 3 && "-left-full"} z-30 bg-[#c5e1a5]
+    ${index === 3 ? "max-w-5xl" : index === 2 ? "w-[900px]" : "w-[600px]"}
+    shadow-xl rounded-sm p-6
+    invisible opacity-0 -translate-y-5 pointer-events-none transition-all duration-300
+    group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto
+    group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto`}
+            >
+              {index !== 3 ? (
+                <div
+                  className={`grid  ${index == 2 ? "grid-cols-4" : "grid-cols-3"} gap-5`}
                 >
-                  {index !== 3 ? (
-                    <div
-                      className={`grid  ${
-                        index == 2 ? "grid-cols-4" : "grid-cols-3"
-                      } gap-5`}
-                    >
-                      {menu.points?.map((point: any, pointIndex) => (
-                        <div key={pointIndex}>
-                          <p className="text-[.9rem] xl:text-[.94rem] xxl:text-[1.03rem] text-[#1e3d11] font-semibold">
-                            {point.title}
-                          </p>
-                          <ul>
-                            {point.points.map(
-                              (item: any, itemIndex: number) => (
-                                <Link
-                                  key={itemIndex}
-                                  href={`/${menu.route.toLowerCase()}/${point.route.toLowerCase()}/${item.route.toLowerCase()}`}
-                                >
-                                  <li className="mt-2 hover:underline flex text-[#12250a] items-center gap-2">
-                                    {item.name}
-                                  </li>
-                                </Link>
-                              ),
-                            )}
-                          </ul>
-                        </div>
-                      ))}
-                      {index == 2 && (
-                        <div className="w-full h-full bg-slate-200">
-                          <img
-                            className="w-full h-full object-cover"
-                            src={"/media/menu.jpg"}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="">
-                      {menu.points?.map((point: any, pointIndex) => (
-                        <div key={pointIndex}>
-                          <ul>
+                  {menu.points?.map((point: any, pointIndex) => (
+                    <div key={pointIndex}>
+                      <p className="text-[.9rem] xl:text-[.94rem] xxl:text-[1.03rem] text-[#1e3d11] font-semibold">
+                        {point.title}
+                      </p>
+                      <ul>
+                        {point.points.map((item: any, itemIndex: number) => (
+                          <li
+                            key={itemIndex}
+                            className="mt-2 flex text-[#12250a] items-center gap-2"
+                          >
                             <Link
-                              href={`/${menu.route}/${encodeURIComponent(
-                                point.route.toLowerCase(),
-                              )}`}
+                              className="hover:underline"
+                              href={`/${menu.route!.toLowerCase()}/${point.route.toLowerCase()}/${item.route.toLowerCase()}`}
                             >
-                              <li className="mt-2 font-medium hover:underline text-[#12250a] flex items-start gap-2">
-                                {point.name}
-                              </li>
+                              {item.name}
                             </Link>
-                          </ul>
-                        </div>
-                      ))}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {index == 2 && (
+                    <div className="w-full h-full bg-slate-200">
+                      <img
+                        className="w-full h-full object-cover"
+                        src={"/media/menu.jpg"}
+                        alt=""
+                        loading="lazy"
+                      />
                     </div>
                   )}
-                </motion.div>
+                </div>
+              ) : (
+                <ul>
+                  {menu.points?.map((point: any, pointIndex) => (
+                    <li
+                      key={pointIndex}
+                      className="mt-2 font-medium text-[#12250a] flex items-start gap-2"
+                    >
+                      <Link
+                        className="hover:underline"
+                        href={`/${menu.route}/${encodeURIComponent(point.route.toLowerCase())}`}
+                      >
+                        {point.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </AnimatePresence>
+            </div>
           </div>
         ),
       )}
-    </div>
+    </nav>
   );
 };
 

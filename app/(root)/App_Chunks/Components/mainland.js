@@ -9,7 +9,7 @@ const data = [
       "Starting your business in Dubai has never been easier. Let Biz Growth be your trusted partner in navigating the Dubai Mainland business setup process. Contact us today for a free consultation and let’s take the first step toward turning your business dreams into reality!",
     name: "dubai-mainland",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Welcome to{" "}
         <span className="text-lime-600 font-SplineSans">BIZ GROWTH</span> - Your
         Trusted Partner for Dubai Mainland Business Setup
@@ -386,7 +386,7 @@ const data = [
       "Ready to register your business? Let Biz Growth Consultants guide you through the process of obtaining your Sharjah Mainland License with all the necessary documentation.",
     name: "sharjah-mainland",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         <span className="text-lime-600 font-SplineSans"> Sharjah Mainland</span>{" "}
         - Your License: Your Gateway to Business Success in the UAE
       </Heading>
@@ -678,7 +678,7 @@ const data = [
       "Starting a business in Abu Dhabi Mainland opens doors to endless possibilities. Let us be your trusted partner in navigating the business setup process and obtaining your Mainland license with ease. Reach out today, and take the first step toward realizing your business goals in one of the most vibrant economies in the world.",
     name: "abu-dhabi-mainland",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Welcome to{" "}
         <span className="text-lime-600 font-SplineSans">BIZ GROWTH</span> - Your
         Gateway for Business Success in Abu Dhabi Mainland
@@ -983,7 +983,7 @@ const data = [
       "Ajman is an ideal location for setting up a Mainland business, offering a dynamic environment, low operational costs, and easy access to the UAE market. Whether you’re looking to launch a new startup or expand your operations, we are here to assist you at every step of the way. Contact us today to begin your business journey in Ajman Mainland and unlock endless opportunities for growth and success!",
     name: "ajman-mainland",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Your
         <span className="text-lime-600 font-SplineSans">
           {" "}
@@ -1262,7 +1262,7 @@ const data = [
 
     name: "fujairah-mainland",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         WELCOME TO{" "}
         <span className="text-lime-600 font-SplineSans">BIZ GROWTH</span> - YOUR
         BUSINESS SET UP PARTNER IN FUJAIRAH! BUSINESS SET UP PARTNER IN

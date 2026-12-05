@@ -35,6 +35,8 @@ export default function Marquee({
         .map((_, i) => (
           <div
             key={i}
+            // Only the first copy is exposed; the rest exist purely for the loop.
+            aria-hidden={i > 0 ? true : undefined}
             className={cn("flex shrink-0 justify-around gap-(--gap)", {
               "animate-marquee flex-row": !vertical,
               "animate-marquee-vertical flex-col": vertical,

@@ -6,7 +6,7 @@ const data = [
   {
     name: "golden-visa",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Your <span className="text-amber-400">Trusted Partner</span> for
         Long-Term Residency in the UAE
       </Heading>
@@ -197,7 +197,7 @@ const data = [
       "Take control of your legacy and protect your loved ones. Contact us to begin your Will formation proces. Don’t wait—planning ahead ensures peace of mind for you and your family.",
     name: "will-formation",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Secure Your Legacy with Ease -{" "}
         <span className="text-lime-500">Will Formation</span> Services
       </Heading>
@@ -447,7 +447,7 @@ const data = [
       "Ready to invest in real estate? Contact us for a free consultation and begin your journey to building wealth through property investments.",
     name: "real-estate-investments",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         <span className="text-lime-500">Unlock</span> the Potential of{" "}
         <span className="text-lime-500">Property Investment</span> in UAE
       </Heading>

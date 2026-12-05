@@ -85,9 +85,9 @@ const TabularSection = () => {
                 <AnimatePresence mode="wait">
                   <div>
                     <div className="mb-3 w-full font-Satoshi">
-                      <h1 className="text-xl lg:text-3xl text-green-950 font-semibold">
+                      <h3 className="text-xl lg:text-3xl text-green-950 font-semibold">
                         {tab.title}
-                      </h1>
+                      </h3>
                       <div className="mt-2 text-sm font-medium flex bg-[#dcedc8] px-2 rounded-lg w-full py-2 items-center gap-3">
                         <p className="border-r pr-2  border-gray-400">
                           Company Set-up
@@ -151,14 +151,14 @@ const TabularSection = () => {
                 </AnimatePresence>
               ) : (
                 <div className="flex items-center justify-between w-full">
-                  <motion.h1
+                  <motion.h2
                     className="text-xl lg:text-3xl font-Satoshi text-[#12250a] font-semibold"
                     initial={{ y: 50 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.5, type: "spring" }}
                   >
                     {tab.title}
-                  </motion.h1>
+                  </motion.h2>
                   <motion.div className="flex group-hover:rotate-45 transition-all duration-200 items-center justify-center">
                     <MdArrowOutward className="text-4xl text-[#12250a]" />
                   </motion.div>

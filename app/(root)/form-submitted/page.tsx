@@ -46,7 +46,7 @@ const Page = () => {
           />
         </div>
         <div className="flex justify-center">
-          <Heading className="text-center! w-full lg:w-2/3">
+          <Heading as="h1" className="text-center! w-full lg:w-2/3">
             Thank You for reaching out to{" "}
             <span className="text-indigo-500">Biz</span>{" "}
             <span className="text-lime-500">Growth</span> Business Consultancy.

@@ -1,7 +1,7 @@
 // src/components/MenuData.ts
 export const Menus = [
   { name: "Home", href: "/", dropdown: false },
-  { name: "About us", href: "/About", dropdown: false },
+  { name: "About us", href: "/about", dropdown: false },
   {
     name: "Business Formation",
     href: "/",
@@ -75,7 +75,7 @@ export const Menus = [
     points: [
       {
         title: "Tax & Accounting",
-        route: "Accounting",
+        route: "accounting",
         points: [
           { name: "VAT Consultancy", route: "vat-consultancy" },
           { name: "Corporate Tax", route: "corporate-tax" },

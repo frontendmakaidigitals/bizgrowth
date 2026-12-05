@@ -6,6 +6,7 @@ import { AiFillInstagram } from "react-icons/ai";
 import { BsLinkedin, BsTwitterX } from "react-icons/bs";
 import { BsYoutube } from "react-icons/bs";
 import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_E164, SOCIAL_PROFILES } from "../lib/seo";
 export interface WidgetFooterMenu {
   id: string;
   title: string;
@@ -21,7 +22,7 @@ const widgetMenus: WidgetFooterMenu[] = [
     title: "Site Links",
     menus: [
       { href: "/", label: "Home" },
-      { href: "/About", label: "About us" },
+      { href: "/about", label: "About us" },
       { href: "/contact", label: "Contact" },
       { href: "/cost-calculator", label: "Cost Calculator" },
       { href: "/privacy-policy", label: "Privacy Policy" },
@@ -144,16 +145,16 @@ const Footer: React.FC = () => {
             <div className=" hidden lg:flex w-full flex-col items-start ">
               <p className="mb-2 font-semibold text-[#10220a]">Our Presence</p>
               <div className="grid grid-cols-2 lg:grid-cols-4 place-items-center  gap-2">
-                <Link href={'https://www.facebook.com/profile.php?id=61571182376298'}>
+                <Link href={SOCIAL_PROFILES[0]} aria-label="Facebook" rel="noopener">
                   <FaSquareFacebook className="text-5xl lg:text-3xl text-[#10220a]" />{" "}
                 </Link>
-                <Link  href={'https://www.instagram.com/bizgrowthconsultancy?igsh=MWIxNTVtN2syZGtkZw%3D%3D&utm_source=qr'}>
+                <Link href={SOCIAL_PROFILES[1]} aria-label="Instagram" rel="noopener">
                   <AiFillInstagram className="text-5xl lg:text-3xl text-[#10220a]" />
                 </Link>
-                <Link href={'https://www.linkedin.com/company/biz-growth-management-consultancy/?viewAsMember=true'}>
+                <Link href={SOCIAL_PROFILES[2]} aria-label="LinkedIn" rel="noopener">
                   <BsLinkedin className="text-5xl lg:text-2xl text-[#10220a]" />
                 </Link>
-                <Link href={'https://www.youtube.com/channel/UClP4eQveraGLOcvVA_KCKZA'}>
+                <Link href={SOCIAL_PROFILES[3]} aria-label="YouTube" rel="noopener">
                   <BsYoutube className="text-5xl lg:text-3xl text-[#10220a]" />
                 </Link>
               </div>
@@ -176,19 +177,19 @@ const Footer: React.FC = () => {
                   <div className="flex items-center gap-1">
                     <p className="text-sm text-[#10220a]">Phone - </p>
                     <a
-                      href="tel:+971585129847"
+                      href={`tel:${PHONE_E164}`}
                       className="text-sm text-[#10220a]"
                     >
-                      +97 15593 91238
+                      {PHONE_DISPLAY}
                     </a>
                   </div>
                 </li>
 
                 <li className="flex items-center gap-1">
                   <p className="text-sm text-[#10220a]">Email - </p>
-                  <p className="text-[#10220a]">
+                  <a href="mailto:info@bizgrowthconsultancy.com" className="text-[#10220a]">
                     info@bizgrowthconsultancy.com
-                  </p>
+                  </a>
                 </li>
               </ul>
             </div>

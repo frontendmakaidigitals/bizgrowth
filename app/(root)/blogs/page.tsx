@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "/blogs",
   },
   openGraph: {
+    siteName: "Biz Growth Consultancy",
     title: "Blog — Ideas That Inspire",
     description: "Read our latest articles, guides, and insights.",
     type: "website",

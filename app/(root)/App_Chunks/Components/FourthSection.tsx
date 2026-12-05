@@ -23,97 +23,82 @@ const FourthSection = () => {
       title: "Company Formation",
       icon: <FaBuilding className="text-2xl" />,
       desc: "Form your company effortlessly with our guidance on the legal process of establishing your business entity.",
-      path: "mainland",
-      query: "Dubai Mainland",
+      href: "/business-formation/mainland/dubai-mainland",
     },
     {
       title: "Company Incorporation",
       icon: <PiBuildingOfficeFill className="text-2xl" />,
       desc: "We handle the whole process of incorporating your business, from choosing a legal structure to registering with relevant authorities. ",
-      path: "mainland",
-      query: "Dubai Mainland",
-      target: "table",
+      href: "/business-formation/mainland/dubai-mainland#table",
     },
     {
       title: "Bank Account Assistance",
       icon: <MdOutlineAccountBalance className="text-2xl" />,
       desc: "We guide you in opening and managing bank account for smooth financial transactions for your business.",
-      path: "Banking-Assistance",
-      query: "Corporate Bank Account",
+      href: "/banking-assistance/corporate-bank-account",
     },
     {
       title: "Visa Processing",
       icon: <FaPassport className="text-2xl" />,
       desc: "We process the visa applications and immigration procedures for a smooth business operations.",
-      path: "otherServices",
-      query: "PRO & Visa Services",
-      target: "Visa-service",
+      href: "/business-solutions/corporate-services/pro-and-visa-services#Visa-service",
     },
     {
       title: "PRO Services",
       icon: <FaUserTie className="text-2xl" />,
       desc: "We provide translation, interpretation, and document attestation, to facilitate international business operations.",
-      path: "otherServices",
-      query: "PRO & Visa Services",
-      target: "PRO-service",
+      href: "/business-solutions/corporate-services/pro-and-visa-services#PRO-service",
     },
     {
       title: "Office Space Solutions",
       icon: <PiOfficeChairBold className="text-2xl" />,
       desc: " We help you get the office space solutions, from virtual offices to fully- furnished, & serviced workspaces. ",
-      path: "otherServices",
-      query: "Office space solution",
+      href: "/business-solutions/corporate-services/office-space-solution",
     },
 
     {
       title: "VAT Services",
       icon: <TbReceiptTax className="text-2xl" />,
       desc: " We provide comprehensive VAT services, including registration, compliance, and refund claims. ",
-      path: "Accounting",
-      query: "VAT Consultancy",
+      href: "/business-solutions/accounting/vat-consultancy",
     },
     {
       title: "Accounting & Bookkeeping",
       icon: <HiOutlineTableCells className="text-2xl" />,
       desc: " We provide efficient Accounting and Bookkeeping services to manage your financial records. ",
-      path: "Accounting",
-      query: "Accounting and Bookkeeping",
+      href: "/business-solutions/accounting/accounting-and-bookkeeping",
     },
     {
       title: "Golden Visa",
       icon: <GoSponsorTiers className="text-2xl" />,
       desc: "We assist with Golden Visa application process, helping you secure long-term residency. ",
-      path: "elite-services",
-      query: "Golden Visa",
+      href: "/business-solutions/elite-services/golden-visa",
     },
     {
       title: "Wealth Management",
       icon: <MdAssistant className="text-2xl" />,
       desc: "We provide comprehensive wealth management services, including investment planning, portfolio management and retirement planning.",
-      path: "elite-services",
-      query: "Wealth Management",
+      href: "/business-solutions/elite-services/wealth-management",
     },
     {
       title: "Design & Marketing Services",
       icon: <MdDesignServices className="text-2xl" />,
       desc: " We provide creative design solutions and effective marketing strategies to promote your brand online & offline.",
-      path: "otherServices",
-      query: "Design & Marketing Services",
+      href: "/business-solutions/corporate-services/design-and-marketing-services",
     },
     {
       title: "Government Permit & Approval",
       icon: <RiGovernmentFill className="text-2xl" />,
       desc: "We assist in obtaining government permits and approvals required for your business operations.",
-      path: "otherServices",
-      query: "Attestation & Legalisation",
+      href: "/business-solutions/corporate-services/attestation-and-legalisation",
     },
   ];
 
 
   const [showMore, setShowMore] = useState(false);
 
-  // Number of services to show initially
-  const servicesToShow = showMore ? services.length : 8;
+  // Number of services to show initially (the rest stay in the HTML, hidden with CSS)
+  const initialCount = 8;
 
   return (
     <div id="services" className="container realtive mb-20">
@@ -123,10 +108,10 @@ const FourthSection = () => {
         your Business and beyond!
       </Heading>
       <motion.div   className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-5">
-        {services.slice(0, servicesToShow).map((service, index) => (
+        {services.map((service, index) => (
           <motion.div
             key={index}
-            className="w-full hover:shadow-lg transition-all flex flex-col justify-between items-start duration-300 bg-[#dcedc8] p-3 rounded-xl"
+            className={`${!showMore && index >= initialCount ? "hidden" : "flex"} w-full hover:shadow-lg transition-all flex-col justify-between items-start duration-300 bg-[#dcedc8] p-3 rounded-xl`}
             initial={{ y: 150 }}
             whileInView={{ y: 0 }}
             transition={{
@@ -150,17 +135,11 @@ const FourthSection = () => {
             </div>
             <div className="mt-6">
               <Link
-                href={{
-                  pathname: service.path,
-                  query: service.target
-                    ? { name: service.query, target: service.target }
-                    : { name: service.query },
-                }}
-                passHref
+                href={service.href}
+                aria-label={`Learn more about ${service.title}`}
+                className="inline-block text-[#152509] bg-lime-300 px-3 py-1 rounded-lg font-Satoshi font-medium"
               >
-                <button className="text-[#152509] bg-lime-300 px-3 py-1 rounded-lg font-Satoshi font-medium">
-                  Learn more
-                </button>
+                Learn more
               </Link>
             </div>
           </motion.div>

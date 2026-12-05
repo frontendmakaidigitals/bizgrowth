@@ -2,9 +2,10 @@
 import React from "react";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { motion } from "motion/react";
+import { PHONE_E164 } from "../lib/seo";
 
 const FloatingWhatsIcon = () => {
-  const phoneNumber = "+971559391238"; // Replace with the desired phone number
+  const phoneNumber = PHONE_E164.replace("+", "");
 
   return (
     <div className="fixed z-99 bottom-10 right-14">
@@ -14,6 +15,7 @@ const FloatingWhatsIcon = () => {
         href={`https://wa.me/${phoneNumber}`}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
         className="relative size-14 grid place-items-center rounded-full border border-gray-300 bg-white/80 backdrop-blur-lg shadow-lg"
       >
         {/* Ripple rings */}

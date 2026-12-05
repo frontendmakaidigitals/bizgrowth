@@ -80,7 +80,7 @@ const page = () => {
       <section className="pt-14">
         <div className="container grid items-center grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
-            <Heading className="text-start! ">
+            <Heading as="h1" className="text-start! ">
               Home Buying Made{" "}
               <span className="text-lime-500 font-SplineSans">Easy</span>
             </Heading>

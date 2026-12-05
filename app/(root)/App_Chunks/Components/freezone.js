@@ -9,7 +9,7 @@ const data = [
       "Take advantage of Dubai’s business-friendly environment, world-class infrastructure, and tax advantages. With IFZA, establishing and growing your business has never been easier. Get expert consultation from Biz GROWTH to decide on which freezone to choose from according to your business activity.",
     name: "ifza",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Register Your Company in{" "}
         <span className="text-lime-600 font-SplineSans">IFZA</span> -
         International Free Zone Authority
@@ -237,7 +237,7 @@ const data = [
       "Starting your business in Dubai with DMCC is easier than you think. Let our experts guide you through the process and help you set up your company in one of the world’s most vibrant Freezones. Contact us today to learn more about how DMCC can help your business succeed.",
     name: "dmcc",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Start Your Business in Dubai with{" "}
         <span className="text-lime-600 font-SplineSans">DMCC Freezone</span>{" "}
         Company Setup
@@ -456,7 +456,7 @@ const data = [
 
     name: "adgm",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Unlock Business Opportunities in Abu Dhabi with Freezone:
         <span className="text-lime-600 font-SplineSans">
           ADGM (Abu Dhabi Global Market)
@@ -691,7 +691,7 @@ const data = [
 
     name: "difc",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Launch Your Business Idea with
         <span className="text-lime-600 font-SplineSans">
           {" "}
@@ -936,7 +936,7 @@ const data = [
       "Meydan offers a unique blend of luxury, convenience, connectivity, and a business-friendly environment, making it a top choice for entrepreneurs and businesses looking to establish themselves in Dubai. Whether you're launching a startup or expanding an existing business, consult BIZ Growth Consultants to get custom consultation related to your business activity.",
     name: "meydan",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Set Up your business in a
         <span className="text-lime-600 font-SplineSans">
           {" "}
@@ -1159,7 +1159,7 @@ const data = [
       "SPC Freezone offers a strong commitment to customer satisfaction, regulatory discipline and sustainable development. From tax benefits to full foreign ownership, SPC Free Zone offers a range of benefits to help you establish your business in a dynamic environment.",
     name: "SPC",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Empower your Business with
         <span className="text-lime-600 font-SplineSans">
           {" "}
@@ -1392,7 +1392,7 @@ const data = [
       "Ready to grow your business with JAFZA? Get in touch with us today, and our team of experts will help you take the next step toward establishing your business in one of the world’s leading free zones.",
     name: "JAFZA",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Your Gateway to <span className="text-indigo-600">Business Global</span>{" "}
         with <span className="text-lime-500">JAFZA (Jebel Ali Free Zone)</span>
       </Heading>
@@ -1603,7 +1603,7 @@ const data = [
       "Ready to take the next step? Start your business with RAKEZ and enjoy a seamless, efficient setup process. BIZ Growth Consultants are here to guide you through every step for setting up your business in RAKEZ.",
     name: "Rakez",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Kickstart your business with{" "}
         <span className="text-lime-600">RAKEZ (Ras Al Khaimah Free Zone)</span>
       </Heading>
@@ -1819,7 +1819,7 @@ const data = [
       "For personalized advice on selecting the right license for your business, get in touch with our team. Ajman Free Zone is here to help your business thrive.",
     name: "ajman",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Empower Your Business at{" "}
         <span className="text-lime-500">Ajman Free Zone</span>
       </Heading>
@@ -2046,7 +2046,7 @@ const data = [
       "Ready to take your business to the next level? Get in touch with our team today to learn more about SRTI Freezone license services and how we can help you set up your business for success.",
     name: "SRTI",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Start Your Business with{" "}
         <span className="text-lime-500">SRTI Freezone</span> License
       </Heading>
@@ -2270,7 +2270,7 @@ const data = [
       "Our team of experts is here to assist you every step of the way. Get in touch with us today to learn more about our DAFZA Freezone license services and how we can help your business thrive in Dubai.",
     name: "dafza",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Set up your business in the{" "}
         <span className="text-lime-500">DAFZA Freezone License</span>
       </Heading>

@@ -9,7 +9,7 @@ const data = [
       "Opening a private bank account in UAE is a key step toward securing your financial future, and we are here to help. With our deep expertise, personalized service, and dedication to client satisfaction, we ensure that the entire process is smooth, efficient, and customized to your unique needs. Contact us today for a consultation, and let us help you unlock the benefits of private banking in UAE.",
     name: "private-bank-account",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Need a helping hand in{" "}
         <span className="text-lime-500">Private Bank Account</span> Opening
         Service in Dubai?
@@ -236,7 +236,7 @@ const data = [
 
     name: "corporate-bank-account",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Need Corporate{" "}
         <span className="text-lime-600 font-SplineSans">Bank Account</span>{" "}
         Opening Assistance Service in Dubai?

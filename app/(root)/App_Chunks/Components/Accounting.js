@@ -10,7 +10,7 @@ const data = [
       "If your business is ready to optimize your VAT processes or need professional advice, contact us today for a free consultation. Our team is ready to assist you with all your VAT needs.",
     name: "VAT-Consultancy",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Expert in <span className="text-lime-500">VAT Consultancy</span> Services
         for Your Business
       </Heading>
@@ -204,7 +204,7 @@ const data = [
       "Reach out to us to schedule a consultation or learn more about how we can support your business through our audit services. Biz Growth is committed to providing you with the expertise necessary to maintain financial health, optimize operations, and achieve long-term success.",
     name: "Auditing",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         <span className="text-lime-500">Audit Solutions</span> for Your Business
         Success
       </Heading>
@@ -353,7 +353,7 @@ const data = [
 
     name: "Corporate-Tax",
     heroTitle: (
-      <Heading className="">
+      <Heading as="h1">
         Welcome to{" "}
         <span className="text-lime-500">
           Biz Growth Corporate Tax Consultancy
@@ -612,7 +612,7 @@ const data = [
 
     name: "Accounting-and-Bookkeeping",
     heroTitle: (
-      <Heading>
+      <Heading as="h1">
         Simplify Your Finances with{" "}
         <span className="text-lime-500">
           Biz Growth’s Expert Accounting & Bookkeeping

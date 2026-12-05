@@ -16,6 +16,12 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bizgrowthconsultancy.com"),
+  applicationName: "Biz Growth Consultancy",
+  openGraph: {
+    siteName: "Biz Growth Consultancy",
+    type: "website",
+    locale: "en_AE",
+  },
 };
 
 export default function RootLayout({
