@@ -10,7 +10,7 @@ import { RevealUp } from "../../../App_Chunks/Components/Reveal";
 import StepsTracker from "./StepsTracker";
 import HoverCard from "./HoverCard";
 import ScrollToTarget from "./ScrollToTarget";
-import { serviceJsonLd } from "../../../App_Chunks/lib/seo";
+import { serviceJsonLd, normSlug } from "../../../App_Chunks/lib/seo";
 
 function getMetaInfo(slug: string) {
   const serviceName = slug;
@@ -21,36 +21,36 @@ function getMetaInfo(slug: string) {
       "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
   };
 
-  switch (serviceName) {
-    case "golden visa":
+  switch (normSlug(serviceName)) {
+    case normSlug("golden visa"):
       metaInfo = {
         title: "UAE Golden Visa Services | Long-term Residency",
         description:
           "Dubai invites you to secure your future with the prestigious Golden Visa. Whether you’re an investor, entrepreneur, professional, or outstanding student, we are here to make your Golden Visa application journey easy.",
       };
       break;
-    case "will formation":
+    case normSlug("will formation"):
       metaInfo = {
         title: "Will Writing & Registration Services in UAE",
         description:
           "Creating a will in the UAE is an essential step in ensuring your assets are protected, and your loved ones are provided for according to your wishes. Our expert Will formation service simplifies this process, offering peace of mind.",
       };
       break;
-    case "real estate":
+    case normSlug("real estate"):
       metaInfo = {
         title: "Real Estate Investment Consultants in UAE",
         description:
           "At Real Estate Investment Services, we provide expert guidance and opportunities to help you build, grow, and protect your wealth through property investments. Whether you're a first-time investor or a professional, we offer services to meet your needs.",
       };
       break;
-    case "wealth management":
+    case normSlug("wealth management"):
       metaInfo = {
         title: "Wealth Management Services Company in UAE",
         description:
           "Managing wealth in the UAE also comes with its own unique set of challenges. Our wealth management services are designed to address these challenges and provide you with clear solutions to secure your financial future.",
       };
       break;
-    case "nominee director services":
+    case normSlug("nominee director services"):
       metaInfo = {
         title: "Nominee Director Services in Dubai",
         description:
@@ -243,7 +243,7 @@ const GoldenVisa = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your <span className="text-amber-500">Trusted Partner</span> for
               Long-Term Residency in the UAE
             </Heading>
@@ -395,14 +395,14 @@ const GoldenVisa = ({ path, params }: { path: string; params: string }) => {
 
       <div className="container w-full mt-6 mb-24">
         <div>
-          <h1 className="text-xl font-SplineSans font-semibold">
+          <h3 className="text-xl font-SplineSans font-semibold">
             Golden Visa Updates for 2024
-          </h1>
+          </h3>
         </div>
         <div>
-          <h1 className="text-md font-SplineSans mt-2 font-medium">
+          <h3 className="text-md font-SplineSans mt-2 font-medium">
             For Professionals
-          </h1>
+          </h3>
           <p className="font-Satoshi text-md">
             The basic salary requirement for salaried professionals has been
             standardized at AED 30,000 per month. This eliminates the ambiguity
@@ -410,10 +410,10 @@ const GoldenVisa = ({ path, params }: { path: string; params: string }) => {
           </p>
         </div>
         <div>
-          <h1 className="text-md font-medium mt-3">
+          <h3 className="text-md font-medium mt-3">
             {" "}
             For Real Estate Investors
-          </h1>
+          </h3>
           <p>Investment Thresholds</p>
           <div className="ml-3 flex items-center gap-2">
             <div>
@@ -459,10 +459,10 @@ const GoldenVisa = ({ path, params }: { path: string; params: string }) => {
           </div>
         </div>
         <div>
-          <h1 className="text-md font-medium mt-4">
+          <h3 className="text-md font-medium mt-4">
             {" "}
             For Cultural and Creative Industries:
-          </h1>
+          </h3>
           <p className="font-Satoshi">
             Artists, filmmakers, and other creatives have been given easier
             access to obtain the visa, reflecting the UAE`s focus on cultural
@@ -660,7 +660,7 @@ const WillFormation = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Secure Your Legacy with Ease -{" "}
               <span className="text-lime-500">Will Formation Services</span>
             </Heading>
@@ -1101,7 +1101,7 @@ const RealEstateInvestment = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               <span className="text-lime-500">Unlock</span> the Potential of{" "}
               <span className="text-lime-500">Property Investment</span> in UAE
             </Heading>
@@ -1155,12 +1155,12 @@ const RealEstateInvestment = ({
           <div className="mt-8 grid gric-cols-1 gap-1">
             {investmentsTypes.map((item, index) => (
               <div key={index} className="py-4 border-b border-lime-800">
-                <h1 className="text-xl font-SplineSans font-semibold">
+                <h3 className="text-xl font-SplineSans font-semibold">
                   <span className="text-lime-700">
                     {index + 1} {".) "}
                   </span>{" "}
                   {item.title}
-                </h1>
+                </h3>
                 <p className="mt-1">{item.desc}</p>
                 {item.points
                   ? item.points.map((point, index) => (
@@ -1467,7 +1467,7 @@ const WealthManagement = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Empower Your Financial Future with our{" "}
               <span className="text-lime-500">Wealth Management Services</span>
             </Heading>
@@ -1775,7 +1775,7 @@ const NomineeDirectory = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Ensure your company remains Compliant with our{" "}
               <span className="text-lime-500">Nominee Director Service</span>
             </Heading>

@@ -11,7 +11,7 @@ import {
   AttestationStepsTracker,
   ProductRegistrationStepsTracker,
 } from "./StepsTracker";
-import { serviceJsonLd } from "../../../App_Chunks/lib/seo";
+import { serviceJsonLd, normSlug } from "../../../App_Chunks/lib/seo";
 
 function getMetaInfo(slug: string) {
   const serviceName = slug;
@@ -22,50 +22,50 @@ function getMetaInfo(slug: string) {
       "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
   };
 
-  switch (serviceName) {
-    case "PRO & Visa Services":
+  switch (normSlug(serviceName)) {
+    case normSlug("PRO & Visa Services"):
       metaInfo = {
         title: "PRO Services in the UAE",
         description:
           "Simplify your visa and PRO processes with the help of our experienced team. Whether you’re expanding your business or managing employee visas, we are here to support you every step of the way.",
       };
       break;
-    case "Attestation & Legalisation":
+    case normSlug("Attestation & Legalisation"):
       metaInfo = {
         title: "Attestation & Legalization Service in UAE",
         description:
           "Biz Growth, is your trusted partner for professional attestation and legalization services. We make the complex process of authenticating your documents simple, fast, and hassle-free.",
       };
       break;
-    case "Office space solution":
+    case normSlug("Office space solution"):
       metaInfo = {
         title: "Office Space Solutions in Dubai, UAE",
         description:
           "At Biz Growth, we understand that your workspace is more than just a place to work – it’s where ideas thrive, businesses grow, and connections are made. We’re committed to helping you find the perfect office space to meet your needs.",
       };
       break;
-    case "Product Registration":
+    case normSlug("Product Registration"):
       metaInfo = {
         title: "Product Registration Service in UAE",
         description:
           "Don’t let complex regulations slow you down. Partner with Biz Growth to simplify your product registration process and bring your products to market quickly and efficiently.",
       };
       break;
-    case "Corporate Structuring":
+    case normSlug("Corporate Structuring"):
       metaInfo = {
         title: "Corporate Structuring Service in UAE",
         description:
           "Whether you’re a startup, an expanding business, or a large enterprise, our Corporate Structuring Services help you design and implement the ideal structure to optimize operations, reduce risks, and maximize value.",
       };
       break;
-    case "HR Solution":
+    case normSlug("HR Solution"):
       metaInfo = {
         title: "HR Solutions For Your Business in UAE",
         description:
           "Our HR solutions are designed to support your business at every stage, ensuring your workforce remains your most valuable asset.",
       };
       break;
-    case "Design & Marketing Services":
+    case normSlug("Design & Marketing Services"):
       metaInfo = {
         title: "Design and Marketing Services For Your Business in UAE",
         description:
@@ -357,7 +357,7 @@ const VisaPro = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your <span className="text-lime-500">Trusted PRO Service</span>{" "}
               Consultant:{" "}
               <span className="text-indigo-400">
@@ -640,7 +640,7 @@ const Attestation = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               <span className="text-lime-500">Attestation</span> and{" "}
               <span className="text-lime-500">Legalization</span> Services in
               the UAE
@@ -699,9 +699,9 @@ const Attestation = ({ path, params }: { path: string; params: string }) => {
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-7">
               {attestationServices.map((item, index) => (
                 <div key={index} className="p-5 bg-lime-200 rounded-xl">
-                  <h1 className="text-xl font-SplineSans text-lime-950 font-semibold">
+                  <h3 className="text-xl font-SplineSans text-lime-950 font-semibold">
                     {item.title}
-                  </h1>
+                  </h3>
                   <p className="text-lg mt-3 font-Satoshi">
                     {item.description}
                   </p>
@@ -909,7 +909,7 @@ const OfficeSpace = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Biz Growth Office Space Solutions – Your Partner in Workspace
               Success
             </Heading>
@@ -975,9 +975,9 @@ const OfficeSpace = ({ path, params }: { path: string; params: string }) => {
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-7">
               {officeServices.map((item, index) => (
                 <div key={index} className="p-5 bg-lime-100 rounded-xl">
-                  <h1 className="text-xl font-SplineSans text-lime-950 font-semibold">
+                  <h3 className="text-xl font-SplineSans text-lime-950 font-semibold">
                     {item.title}
-                  </h1>
+                  </h3>
                   <p className="text-lg mt-3 font-Satoshi">
                     {item.description}
                   </p>
@@ -1311,7 +1311,7 @@ const ProductRegistration = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Simplify Your{" "}
               <span className="text-lime-500">Product Registration</span>{" "}
               Process
@@ -1378,9 +1378,9 @@ const ProductRegistration = ({
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-7">
               {productCategories.map((item, index) => (
                 <div key={index} className="p-5 bg-lime-200 rounded-xl">
-                  <h1 className="text-xl font-SplineSans text-lime-950 font-semibold">
+                  <h3 className="text-xl font-SplineSans text-lime-950 font-semibold">
                     {item}
-                  </h1>
+                  </h3>
                 </div>
               ))}
             </div>
@@ -1617,7 +1617,7 @@ const DesignMarketing = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your <span className="text-indigo-500">Creative Design</span> and{" "}
               <span className="text-lime-500">Marketing Partner</span> - Biz
               Growth
@@ -1852,7 +1852,7 @@ const HrSolutions = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               <span className="text-lime-500">HR Solutions</span> for Your
               Business
             </Heading>
@@ -2184,7 +2184,7 @@ const CorporateStructuring = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Unlock the{" "}
               <span className={"text-indigo-500"}>Full Potential</span> of{" "}
               <span className={"text-lime-500"}> CORPORATE STRUCTURING </span>

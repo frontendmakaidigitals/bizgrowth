@@ -7,7 +7,7 @@ import data from "@/app/(root)/App_Chunks/Components/freezone";
 import Link from "next/link";
 import BreadCrumb from "@/app/(root)/App_Chunks/Components/BreadCrumb";
 import StepsTracker from "./StepsTracker";
-import { serviceJsonLd } from "../../../App_Chunks/lib/seo";
+import { serviceJsonLd, normSlug } from "../../../App_Chunks/lib/seo";
 
 function getMetaInfo(slug: string) {
   const serviceName = slug;
@@ -18,78 +18,78 @@ function getMetaInfo(slug: string) {
       "Learn about the business setup process in the UAE Mainland. Find out the best solutions for establishing your company.",
   };
 
-  switch (serviceName) {
-    case "IFZA":
+  switch (normSlug(serviceName)) {
+    case normSlug("IFZA"):
       metaInfo = {
         title: "IFZA Business Setup | Free Zone Setup in Dubai",
         description:
           "Set up your business with IFZA, the premier free zone in the UAE. Enjoy cost-effective company formation, efficient processes, and world-class facilities. Start your IFZA business today.",
       };
       break;
-    case "DMCC":
+    case normSlug("DMCC"):
       metaInfo = {
         title: "DMCC Free Zone Business Setup",
         description:
           "Start your business in DMCC, the leading free zone in Dubai. Benefit from flexible licensing options, and a prime location. Simplify your DMCC business setup today with Biz Growth!",
       };
       break;
-    case "ADGM":
+    case normSlug("ADGM"):
       metaInfo = {
         title: "Start your Free Zone Company in ADGM",
         description:
           "Set up your business in ADGM, Abu Dhabi's leading financial free zone. Enjoy tax benefits, and global connectivity. Simplify your ADGM business setup today!",
       };
       break;
-    case "DIFC":
+    case normSlug("DIFC"):
       metaInfo = {
         title: "DIFC Company Setup | Free Zone License in Dubai",
         description:
           "Establish your business in DIFC, Dubai’s leading financial hub. It provides your business the platform to expand its operations and choose from a variety of company structures.",
       };
       break;
-    case "MEYDAN":
+    case normSlug("MEYDAN"):
       metaInfo = {
         title: "Setup Your Free Zone Company in Meydan",
         description:
           "Set up your business in Meydan Free Zone, Dubai's business hub for entrepreneurs. Enjoy flexible licensing, 100% ownership, and a prime business location. Start your Meydan Free Zone journey today!",
       };
       break;
-    case "SPC":
+    case normSlug("SPC"):
       metaInfo = {
         title: "SPC Free Zone | Business Setup in Sharjah",
         description:
           "Start your business in the SPC Free Zone, Sharjah's hub for entrepreneurs. Enjoy 100% ownership, cost-effective packages, and a quick setup process. Simplify your SPC Free Zone business setup today!",
       };
       break;
-    case "JAFZA":
+    case normSlug("JAFZA"):
       metaInfo = {
         title: "JAFZA Free Zone | Business Setup in Dubai",
         description:
           "Jebel Ali Free Zone (JAFZA) is one of the world’s leading business hubs located in the prime locations of Dubai. Offering businesses easy access to international markets, excellent infrastructure, and 100% Ownership.",
       };
       break;
-    case "RAKEZ":
+    case normSlug("RAKEZ"):
       metaInfo = {
         title: "Company Setup in UAE | RAKEZ Free Zone",
         description:
           "Set up your business in RAKEZ, Ras Al Khaimah's dynamic free zone. Enjoy cost-effective solutions, 100% ownership, and custom business packages. Start your RAKEZ business journey today!",
       };
       break;
-    case "Ajman":
+    case normSlug("Ajman"):
       metaInfo = {
         title: "Ajman Free Zone Company Formation in UAE",
         description:
           "Start your business in Ajman Free Zone, a cost-effective hub for entrepreneurs. Enjoy 100% ownership, flexible packages, and UAE access. Simplify your Ajman Free Zone business setup today!",
       };
       break;
-    case "SRTI":
+    case normSlug("SRTI"):
       metaInfo = {
         title: "SRTI Free Zone Company Formation | Get Expert Guidance",
         description:
           "Set up your business in SRTI Free Zone, a dynamic hub for innovation and growth. Enjoy 100% ownership, flexible licensing options, and a quick setup process. Start your SRTI Free Zone business today!",
       };
       break;
-    case "DAFZA":
+    case normSlug("DAFZA"):
       metaInfo = {
         title: "DAFZA Business Formation | Free Zone in UAE",
         description:

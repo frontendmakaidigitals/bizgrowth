@@ -164,7 +164,7 @@ const CalculatorModal = ({ onClose }: { onClose: () => void }) => {
 
             {/* Question Counter */}
             <div className="mt-7">
-              <h1 className="font-normal rounded-lg">Question</h1>
+              <h2 className="font-normal rounded-lg">Question</h2>
               <div className="space-y-7">
                 <p className="text-2xl">
                   <span className="text-green-500">{currentQuestion}</span>/
@@ -355,7 +355,7 @@ const QuestionONE: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -365,7 +365,7 @@ const QuestionONE: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           Which Emirate do you want to set up your business in?
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -453,7 +453,7 @@ const QuestionTWO: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -463,7 +463,7 @@ const QuestionTWO: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           👉 Choose your business jurisdiction
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -567,7 +567,7 @@ const QuestionTHREE: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -577,7 +577,7 @@ const QuestionTHREE: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           What is your business activity?
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -665,7 +665,7 @@ const QuestionFOUR: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -675,7 +675,7 @@ const QuestionFOUR: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           👉 How many shareholders will the company have?
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -771,7 +771,7 @@ const QuestionFIVE: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -781,7 +781,7 @@ const QuestionFIVE: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           👉 How many visas do you need?
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -879,7 +879,7 @@ const QuestionSIX: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -888,7 +888,7 @@ const QuestionSIX: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           👉 Do you need an office or workspace?
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -998,7 +998,7 @@ const QuestionSEVEN: React.FC<MultiQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -1008,7 +1008,7 @@ const QuestionSEVEN: React.FC<MultiQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           Select additional services (optional)
-        </motion.h1>
+        </motion.h2>
         <p className="text-sm text-gray-600 mt-3">
           You can select multiple options
         </p>
@@ -1097,7 +1097,7 @@ const QuestionEight: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -1107,7 +1107,7 @@ const QuestionEight: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           Please Enter your Name <span className="text-red-500">*</span>
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"
@@ -1187,7 +1187,7 @@ const QuestionNine: React.FC<SingleQuestionProps> = ({
   return (
     <div className="mt-8">
       <div>
-        <motion.h1
+        <motion.h2
           custom={direction}
           variants={headingVariants}
           initial="enter"
@@ -1197,7 +1197,7 @@ const QuestionNine: React.FC<SingleQuestionProps> = ({
           className="text-xl lg:max-w-xl bg-green-400/30 leading-tight font-semibold p-5 border border-green-400 rounded-xl"
         >
           Please Enter your Email <span className="text-red-500">*</span>
-        </motion.h1>
+        </motion.h2>
         <motion.ul
           variants={listVariants}
           initial="enter"

@@ -416,7 +416,7 @@ const CryptoVara = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your Gateway to <span className="text-lime-500">Crypto</span> and{" "}
               <span className="text-lime-500">VARA Registration</span>
             </Heading>
@@ -539,9 +539,9 @@ const CryptoVara = ({ path, params }: { path: string; params: string }) => {
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-4 gap-7">
               {regulatoryAuthorities.map((item, index) => (
                 <div key={index} className="p-5 bg-lime-200 rounded-xl">
-                  <h1 className="text-xl font-SplineSans text-lime-950 font-semibold">
+                  <h3 className="text-xl font-SplineSans text-lime-950 font-semibold">
                     {item.title}
-                  </h1>
+                  </h3>
                   <p className="text-lg mt-3 font-Satoshi">{item.desc}</p>
                 </div>
               ))}
@@ -800,7 +800,7 @@ const TradeFinancial = ({ path, params }: { path: string; params: string }) => {
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your Partner in Trade{" "}
               <span className="text-lime-500">Finance Solutions</span>
             </Heading>
@@ -1199,7 +1199,7 @@ const CommercialFinancing = ({
       <div className="container w-full mt-12 grid place-items-center grid-cols-1 lg:grid-cols-2 gap-14">
         <div className="w-full">
           <div>
-            <Heading>
+            <Heading as="h1">
               Your Trusted Partner in{" "}
               <span className="text-lime-500">
                 {" "}

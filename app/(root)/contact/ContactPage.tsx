@@ -175,9 +175,9 @@ const ContactPage = () => {
       </div>
       <div className="container mt-10 grid grid-cols-1 lg:grid-cols-2">
         <div className="bg-lime-100 flex flex-col justify-between items-start w-full p-7 h-full rounded-l-lg">
-          <h1 className="text-3xl font-SplineSans font-medium">
+          <h2 className="text-3xl font-SplineSans font-medium">
             Please fill out the form below
-          </h1>
+          </h2>
           <p className="mt-2">
             Get in touch with us today to discuss your business needs, ask
             questions, or schedule a consultation!

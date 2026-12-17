@@ -65,7 +65,7 @@ const CalculatorPage = () => {
           className={`w-full grid grid-cols-1 items-center gap-12 lg:grid-cols-2`}
         >
           <div className={"  rounded-lg "}>
-            <Heading className="font-bold text-start! text-4xl!">
+            <Heading as="h1" className="font-bold text-start! text-4xl!">
               Calculate the Cost of Starting a Business in Dubai & the UAE
             </Heading>
             <p className={"font-Satoshi text-lg mt-7"}>
@@ -161,9 +161,9 @@ const Card = ({ region, target }: { region: any; target: string }) => {
       </div>
 
       <div className="mt-7">
-        <h1 className="text-xl lg:text-2xl font-semibold text-lime-950 font-SplineSans">
+        <h3 className="text-xl lg:text-2xl font-semibold text-lime-950 font-SplineSans">
           Dubai {region.name}
-        </h1>
+        </h3>
 
         <div className="mt-4">
           {region.data.map((item: string, index: number) => (

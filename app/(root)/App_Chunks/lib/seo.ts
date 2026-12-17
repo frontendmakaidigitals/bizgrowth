@@ -100,3 +100,13 @@ export function homepageJsonLd() {
     ],
   };
 }
+
+// Normalise a slug or label so "PRO & Visa Services", "golden visa" and
+// "pro-and-visa-services" all compare equal.
+export function normSlug(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

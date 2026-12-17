@@ -216,9 +216,9 @@ const AboutPage = () => {
               className=" p-6 rounded-xl border border-[#488020] relative overflow-hidden "
             >
               <div className="relative z-10">
-                <h1 className="text-3xl text-[#1a2e0c] font-Satoshi font-bold flex items-center gap-3">
+                <h2 className="text-3xl text-[#1a2e0c] font-Satoshi font-bold flex items-center gap-3">
                   <span>{item.id + 1}.)</span> {item.title}
-                </h1>
+                </h2>
                 <div className="mt-3 font-Satoshi ">{item.desc}</div>
               </div>
             </HoverScaleCard>
@@ -298,7 +298,7 @@ const AboutPage = () => {
               <div className="size-14 p-2 rounded-full bg-[#c5e1a5] mb-3">
                 <img className="w-full h-full object-contain" src={item.img} />
               </div>
-              <h1 className="font-semibold text-2xl ">{item.title}</h1>
+              <h2 className="font-semibold text-2xl ">{item.title}</h2>
               <p className="mt-2">{item.desc}</p>
             </div>
           ))}
