@@ -84,30 +84,65 @@
     return prisma.blogPost.findUnique({ where: { slug, status: "published" } });
   }
 
-  async function getSidebarData(category: string | null, currentSlug: string) {
+  const STOP = new Set(
+    "a an and are as at be by for from how in into is it of on or the to what why with your you uae dubai guide complete business setup start starting company".split(" "),
+  );
+  const tokens = (text: string) =>
+    new Set(
+      text
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((w) => w.length > 2 && !STOP.has(w)),
+    );
+
+  // Topic-based related posts: shared tags / focus keyword / title words,
+  // so each post links to genuinely similar posts instead of the newest six.
+  async function getRelatedPosts(
+    current: { slug: string; title: string; category: string | null; tags: string | null; focusKeyword: string | null },
+  ) {
+    const pool = await prisma.blogPost.findMany({
+      where: { status: "published", slug: { not: current.slug } },
+      select: { id: true, slug: true, title: true, category: true, tags: true, focusKeyword: true },
+    });
+    const myTags = tokens((current.tags ?? "").replace(/,/g, " "));
+    const myTitle = tokens(`${current.title} ${current.focusKeyword ?? ""}`);
+    const overlap = (a: Set<string>, b: Set<string>) => {
+      let n = 0;
+      a.forEach((w) => b.has(w) && n++);
+      return n;
+    };
+    const scored = pool
+      .map((c) => {
+        const score =
+          overlap(myTags, tokens((c.tags ?? "").replace(/,/g, " "))) * 2 +
+          overlap(myTitle, tokens(`${c.title} ${c.focusKeyword ?? ""}`)) * 3 +
+          (current.category && c.category === current.category ? 1 : 0);
+        return { id: c.id, score };
+      })
+      .sort((x, y) => y.score - x.score || x.id - y.id)
+      .slice(0, 6)
+      .map((x) => x.id);
+
+    const rows = await prisma.blogPost.findMany({
+      where: { id: { in: scored } },
+      select: {
+        id: true, title: true, slug: true, excerpt: true, coverImage: true,
+        author: true, publishedAt: true, createdAt: true, body: true, category: true,
+      },
+    });
+    return scored.map((id) => rows.find((r) => r.id === id)!).filter(Boolean);
+  }
+
+  async function getSidebarData(post: {
+    slug: string;
+    title: string;
+    category: string | null;
+    tags: string | null;
+    focusKeyword: string | null;
+  }) {
+    const currentSlug = post.slug;
     const [related, recent] = await Promise.all([
-      // Related — same category
-      prisma.blogPost.findMany({
-        where: {
-          status: "published",
-          slug: { not: currentSlug },
-          ...(category ? { category } : {}),
-        },
-        orderBy: { publishedAt: "desc" },
-        take: 6,
-        select: {
-          id: true,
-          title: true,
-          slug: true,
-          excerpt: true,
-          coverImage: true,
-          author: true,
-          publishedAt: true,
-          createdAt: true,
-          body: true,
-          category: true,
-        },
-      }),
+      getRelatedPosts(post),
       // Recent — latest posts regardless of category
       prisma.blogPost.findMany({
         where: { status: "published", slug: { not: currentSlug } },
@@ -141,7 +176,7 @@
 
 
 
-    const { related, recent } = await getSidebarData(post.category, slug);
+    const { related, recent } = await getSidebarData(post);
     const rt = readingTime(post.body);
     const url = `${BASE_URL}/blogs/${slug}`;
     const tags =
